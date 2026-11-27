@@ -102,9 +102,9 @@ Project → Epic → Story → Task → Subtask. Each task implements one bounde
 - Implementation requirements: Implement the documented API contracts and upload limits.
 - Acceptance criteria: Success, validation and provider error responses match schemas.
 - Required tests (DM-03.01.01-V): FastAPI integration tests.
-- Completion evidence: Pending.
+- Completion evidence: API contract suite passed with typed success and validation responses, capped upload and provider timeout coverage.
 - GitHub checkpoint: Pending DM-03 verification.
-- Current status: BACKLOG.
+- Current status: DONE.
 
 #### DM-03.01.02 — Integrate Streamlit
 
@@ -117,9 +117,9 @@ Project → Epic → Story → Task → Subtask. Each task implements one bounde
 - Implementation requirements: Invoke API and show progress, successful responses and errors.
 - Acceptance criteria: Complete the demo through the browser using the HTTP API.
 - Required tests (DM-03.01.02-V): Manual scenario and API smoke test.
-- Completion evidence: Pending.
+- Completion evidence: Real Chrome and Streamlit AppTest successfully uploaded a document and rendered a cited answer and abstention. See DM-03_REPORT.md.
 - GitHub checkpoint: Pending DM-03 verification.
-- Current status: BACKLOG.
+- Current status: DONE.
 
 ## DM-04 — Evaluation and reliability
 

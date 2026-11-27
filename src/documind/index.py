@@ -30,6 +30,14 @@ class Hit:
     rank: int
 
 
+class IndexConfigurationError(ValueError):
+    """The selected collection has conflicting configuration."""
+
+
+class ChunkLimitError(ValueError):
+    """The document yields more chunks than a single write can accept."""
+
+
 class Index:
     def __init__(self, directory: Path, embed: Embedder, model_id: str = MODEL):
         self.embed = embed
@@ -44,14 +52,14 @@ class Index:
             configuration={"hnsw": {"space": "cosine"}},
         )
         if self.collection.metadata != metadata:
-            raise ValueError("The index uses a different embedding model or configuration.")
+            raise IndexConfigurationError("The index uses a different embedding model or configuration.")
 
     def add(self, chunks: list[Chunk]) -> None:
         if not chunks:
             return
         ids = [chunk.id for chunk in chunks]
         if len(chunks) > self.client.get_max_batch_size():
-            raise ValueError("Document yields too many chunks for a single index write.")
+            raise ChunkLimitError("Document yields too many chunks for a single index write.")
         existing = set(self.collection.get(ids=ids, include=[])["ids"])
         pending = [chunk for chunk in chunks if chunk.id not in existing]
         if not pending:

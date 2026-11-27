@@ -1,6 +1,6 @@
 # Technology stack
 
-Planned choices.
+Verified through DM-03. Deployment dependency locking remains planned.
 
 | Layer | Proposed choice | Trade-off |
 |---|---|---|
@@ -12,4 +12,4 @@ Planned choices.
 | Generation | Local open-source instruct model through an OpenAI-compatible server such as llama.cpp | Qwen2.5-0.5B-Instruct GGUF is the first candidate. Verify citation fidelity and latency on the available CPU. |
 | HTTP/UI | FastAPI and Streamlit | Allows independent API tests and a small user-facing demo. |
 
-Use `DOCUMIND_DATA_DIR`, `DOCUMIND_EMBEDDING_MODEL`, `DOCUMIND_LLM_MODEL`, `DOCUMIND_LLM_URL`, `DOCUMIND_API_URL` and `DOCUMIND_MAX_UPLOAD_BYTES`. Track an example configuration once implemented. Keep actual secrets and generated files local.
+Use `DOCUMIND_DATA_DIR`, `DOCUMIND_MODEL_CACHE`, `DOCUMIND_LLM_MODEL`, `DOCUMIND_LLM_URL`, `DOCUMIND_API_URL`, `DOCUMIND_MAX_UPLOAD_BYTES` and `DOCUMIND_LLM_TIMEOUT_SECONDS`. See the example environment configuration. Keep actual secrets and generated files local.

@@ -2,7 +2,7 @@
 
 ## Project status
 
-**Under Development — Phase 1: Core RAG and Advanced Retrieval**
+**Under Development — Phase 1: CLI, API and Streamlit Verified**
 
 The [working CLI](#working-cli) implements the core retrieval pipeline. The original project scope, expected results, and planned evaluation appear below.
 
@@ -70,13 +70,13 @@ See the [architecture](docs/ARCHITECTURE.md), [development backlog](docs/PROJECT
 
 ## Working CLI
 
-The core milestone supports local PDF, TXT and Markdown ingestion, persistent dense or hybrid retrieval, and extractive answers with validated source citations. Web interfaces, answer evaluation and deployment remain on the roadmap.
+The core milestone supports local PDF, TXT and Markdown ingestion, persistent dense or hybrid retrieval, and extractive answers with validated source citations. Answer evaluation and deployment remain on the roadmap.
 
 Use Python 3.10 and create a virtual environment in this repository. The first ingest downloads the MiniLM embeddings model to the configured local model cache. Start a local OpenAI-compatible chat server, such as llama.cpp with Qwen2.5-0.5B-Instruct GGUF, before querying. Required server route is `POST /v1/chat/completions` with JSON-object response formatting.
 
 ```powershell
 py -3.10 -m venv .venv
-.venv/Scripts/python -m pip install -e '.[test]'
+.venv/Scripts/python -m pip install -e '.[app,test]'
 $env:DOCUMIND_LLM_URL = 'http://127.0.0.1:8080/v1'
 $env:DOCUMIND_LLM_MODEL = 'documind-local'
 New-Item -ItemType Directory -Force .documind | Out-Null
@@ -90,3 +90,23 @@ The example configuration lists environment variables to export before running t
 
 
 Use `--mode` on a query to choose `dense`, `bm25`, `hybrid`, or `reranked` (default). See the [DM-02 engineering report](docs/DM-02_REPORT.md) to reproduce the retrieval comparison.
+
+
+## FastAPI and Streamlit
+
+Start the local model server as in the CLI example. Install the web dependencies with `python -m pip install -e '.[app,test]'` in the project virtual environment.
+
+Start the API in one terminal and open its interactive documentation at `http://127.0.0.1:8000/docs`.
+
+```powershell
+.venv/Scripts/python -m uvicorn documind.api:app --host 127.0.0.1 --port 8000
+```
+
+Start Streamlit in another terminal and open `http://127.0.0.1:8501`.
+
+```powershell
+$env:DOCUMIND_API_URL = 'http://127.0.0.1:8000'
+.venv/Scripts/python -m streamlit run frontend/streamlit_app.py --server.address 127.0.0.1
+```
+
+Upload a document, select **Index document**, then enter a question. The interface displays source names and page or line locators below a grounded answer. See the [API contracts](docs/API_CONTRACTS.md) and [DM-03 engineering report](docs/DM-03_REPORT.md) for the endpoint schemas and verification.

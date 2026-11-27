@@ -13,6 +13,14 @@ class DocumentError(ValueError):
     """A document cannot be ingested."""
 
 
+class DocumentFormatError(DocumentError):
+    """The filename extension is unsupported."""
+
+
+class DocumentSizeError(DocumentError):
+    """The upload exceeds the configured size limit."""
+
+
 @dataclass(frozen=True)
 class Segment:
     text: str
@@ -38,11 +46,11 @@ def normalize(text: str) -> str:
 
 def parse_document(data: bytes, filename: str, max_bytes: int) -> Document:
     if len(data) > max_bytes:
-        raise DocumentError("Document exceeds the configured size limit.")
+        raise DocumentSizeError("Document exceeds the configured size limit.")
     filename = PurePath(filename.replace("\\", "/")).name
     ext = PurePath(filename).suffix.lower()
     if ext not in MEDIA_TYPES:
-        raise DocumentError("Supported document formats are PDF, TXT, and Markdown.")
+        raise DocumentFormatError("Supported document formats are PDF, TXT, and Markdown.")
     try:
         if ext == ".pdf":
             reader = PdfReader(BytesIO(data))
