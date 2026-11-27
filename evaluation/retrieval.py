@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import mean
 from tempfile import mkdtemp
 
-from documind.chunking import chunk_document
+from documind.chunking import Chunk, chunk_document
 from documind.index import Index, LocalMiniLM
 from documind.ingestion import parse_document
 from documind.retrieval import MODES, retrieve
@@ -21,7 +21,7 @@ def metrics(ranked_ids: list[str], relevant_ids: set[str], k: int) -> dict[str, 
     }
 
 
-def compare(fixtures: dict, embed, work_dir: Path, k: int, size: int, overlap: int) -> dict:
+def build_index(fixtures: dict, embed, work_dir: Path, size: int, overlap: int) -> tuple[Index, list[Chunk]]:
     index = Index(Path(mkdtemp(prefix=f"chunks-{size}-{overlap}-", dir=work_dir)), embed)
     chunks = []
     for source in fixtures["documents"]:
@@ -29,6 +29,11 @@ def compare(fixtures: dict, embed, work_dir: Path, k: int, size: int, overlap: i
         document = parse_document(data, source["filename"], len(data))
         chunks.extend(chunk_document(document, size, overlap))
     index.add(chunks)
+    return index, chunks
+
+
+def compare(fixtures: dict, embed, work_dir: Path, k: int, size: int, overlap: int) -> dict:
+    index, chunks = build_index(fixtures, embed, work_dir, size, overlap)
     methods = defaultdict(list)
     without_evidence = []
     for case in fixtures["queries"]:

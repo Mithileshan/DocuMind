@@ -1,0 +1,129 @@
+{
+  "documents": [
+    {
+      "filename": "platform-operations.txt",
+      "text": "Platform Operations coordinates recovery for automated jobs and monitors the shared build queue. Check the service status page before opening a request. To reactivate the service account, submit form SVC-317 to Platform Operations. Requests that change outbound email routing require form SVC-371 and go to Messaging Services."
+    },
+    {
+      "filename": "visitors.txt",
+      "text": "Visitors sign in with reception at the entrance. Contractors use the separate registration kiosk. The office guest Wi-Fi requires a one-time access code from reception. The same desk can provide directions to the meeting rooms."
+    },
+    {
+      "filename": "rail-travel.txt",
+      "text": "Staff can book regional rail using the travel portal. Domestic rail travel only requires manager approval when a single ticket costs more than 120 dollars. Keep a copy of the rail receipt. International rail bookings require approval regardless of price."
+    },
+    {
+      "filename": "loaner-equipment.txt",
+      "text": "The help desk lends keyboards and monitors during equipment repairs. Employees may keep a loaner display for up to 14 calendar days. Book a handoff in the equipment portal. Temporary headsets may be kept for five calendar days."
+    },
+    {
+      "filename": "archive-retention.txt",
+      "text": "The inactive archive is intended for old personal project files. Personal project archives are deleted after 45 days in the inactive archive. Department archives use a different retention schedule. An archive can be restored while still within its retention period."
+    },
+    {
+      "filename": "security-desks.txt",
+      "text": "Contact workplace support for a temporary building pass. The physical data center badge is collected at the west security desk. The north desk serves general visitor check-in. Staff should return expired passes before collecting replacements."
+    },
+    {
+      "filename": "planning-access.txt",
+      "text": "The weekly planning dashboard summarizes project status. Form W-102 grants read-only access to the weekly planning dashboard. Form W-120 is used to request edit access to the team calendar. Project leads review submitted forms."
+    },
+    {
+      "filename": "hotline.txt",
+      "text": "The facilities office maintains a building safety support line. The safety hotline is staffed from 07:00 to 19:00 local time on weekdays. Outside those hours, use the building facilities form for general maintenance notes. The hotline number is posted in each break room."
+    }
+  ],
+  "queries": [
+    {
+      "id": "service-form",
+      "question": "Where do I send form SVC-317?",
+      "document": "platform-operations.txt",
+      "evidence": "To reactivate the service account, submit form SVC-317 to Platform Operations.",
+      "required": [
+        "Platform Operations"
+      ]
+    },
+    {
+      "id": "guest-access",
+      "question": "Where can a visitor obtain the wireless network code?",
+      "document": "visitors.txt",
+      "evidence": "The office guest Wi-Fi requires a one-time access code from reception.",
+      "required": [
+        "reception"
+      ]
+    },
+    {
+      "id": "rail-approval",
+      "question": "When does a domestic train ticket need manager approval?",
+      "document": "rail-travel.txt",
+      "evidence": "Domestic rail travel only requires manager approval when a single ticket costs more than 120 dollars.",
+      "required": [
+        "more than 120 dollars"
+      ]
+    },
+    {
+      "id": "loan-display",
+      "question": "How long can I borrow a temporary monitor?",
+      "document": "loaner-equipment.txt",
+      "evidence": "Employees may keep a loaner display for up to 14 calendar days.",
+      "required": [
+        "14 calendar days"
+      ]
+    },
+    {
+      "id": "archive",
+      "question": "How many days before inactive personal project archives are erased?",
+      "document": "archive-retention.txt",
+      "evidence": "Personal project archives are deleted after 45 days in the inactive archive.",
+      "required": [
+        "45 days"
+      ]
+    },
+    {
+      "id": "badge-pickup",
+      "question": "Where do I pick up a data center badge?",
+      "document": "security-desks.txt",
+      "evidence": "The physical data center badge is collected at the west security desk.",
+      "required": [
+        "west security desk"
+      ]
+    },
+    {
+      "id": "planning-dashboard",
+      "question": "What access does W-102 grant?",
+      "document": "planning-access.txt",
+      "evidence": "Form W-102 grants read-only access to the weekly planning dashboard.",
+      "required": [
+        "read-only access",
+        "weekly planning dashboard"
+      ]
+    },
+    {
+      "id": "hotline-hours",
+      "question": "When is the safety hotline available?",
+      "document": "hotline.txt",
+      "evidence": "The safety hotline is staffed from 07:00 to 19:00 local time on weekdays.",
+      "required": [
+        "07:00",
+        "19:00",
+        "weekdays"
+      ]
+    },
+    {
+      "id": "guest-code-value",
+      "question": "What is the actual numeric value of the one-time guest Wi-Fi code?"
+    },
+    {
+      "id": "dashboard-schedule",
+      "question": "What time does the weekly planning dashboard refresh?"
+    },
+    {
+      "id": "train-ticket-count",
+      "question": "How many rail tickets can employees claim each month?"
+    },
+    {
+      "id": "ev-battery",
+      "question": "How much lithium is in a typical electric vehicle battery?"
+    }
+  ]
+}

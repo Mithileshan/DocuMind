@@ -2,7 +2,7 @@
 
 ## Project status
 
-**Under Development — Phase 1: CLI, API and Streamlit Verified**
+**Under Development — Phase 1: Application and Held-Out Evaluation Verified**
 
 The [working CLI](#working-cli) implements the core retrieval pipeline. The original project scope, expected results, and planned evaluation appear below.
 
@@ -70,7 +70,7 @@ See the [architecture](docs/ARCHITECTURE.md), [development backlog](docs/PROJECT
 
 ## Working CLI
 
-The core milestone supports local PDF, TXT and Markdown ingestion, persistent dense or hybrid retrieval, and extractive answers with validated source citations. Answer evaluation and deployment remain on the roadmap.
+The core milestone supports local PDF, TXT and Markdown ingestion, persistent dense or hybrid retrieval, and extractive answers with validated source citations. Deployment preparation remains on the roadmap.
 
 Use Python 3.10 and create a virtual environment in this repository. The first ingest downloads the MiniLM embeddings model to the configured local model cache. Start a local OpenAI-compatible chat server, such as llama.cpp with Qwen2.5-0.5B-Instruct GGUF, before querying. Required server route is `POST /v1/chat/completions` with JSON-object response formatting.
 
@@ -110,3 +110,8 @@ $env:DOCUMIND_API_URL = 'http://127.0.0.1:8000'
 ```
 
 Upload a document, select **Index document**, then enter a question. The interface displays source names and page or line locators below a grounded answer. See the [API contracts](docs/API_CONTRACTS.md) and [DM-03 engineering report](docs/DM-03_REPORT.md) for the endpoint schemas and verification.
+
+
+## Evaluation
+
+Run `python -m evaluation.end_to_end` with the local chat server running to compare dense and reranked hybrid modes on the held-out synthetic fixture. Both modes had Recall@3 of 1.0000, Precision@3 of 0.3333, MRR@3 of 1.0000, and relevant answers on 8/8 answerable questions. Each mode correctly abstained on 2/4 unsupported questions. The [DM-04 report](docs/DM-04_REPORT.md) documents the rubric, actual local timings and failure cases.

@@ -136,9 +136,9 @@ Project → Epic → Story → Task → Subtask. Each task implements one bounde
 - Implementation requirements: Compute Recall@K, Precision@K, MRR and latency with a faithfulness and relevance rubric.
 - Acceptance criteria: Re-run evaluation from a clean setup and obtain auditable metrics.
 - Required tests (DM-04.01.01-V): Metric formula unit tests and baseline versus hybrid benchmark.
-- Completion evidence: Pending.
+- Completion evidence: Recorded dense and reranked results on 8 labeled and 4 unsupported cases, including ranking, grounding, answer relevance, abstention and latency.
 - GitHub checkpoint: Pending DM-04 verification.
-- Current status: BACKLOG.
+- Current status: DONE.
 
 #### DM-04.01.02 — Run regression suite
 
@@ -151,9 +151,9 @@ Project → Epic → Story → Task → Subtask. Each task implements one bounde
 - Implementation requirements: Cover retrieval, API, citations, abstention and provider failures.
 - Acceptance criteria: Full suite passes and failures are visible in output.
 - Required tests (DM-04.01.02-V): Regression and actual provider smoke.
-- Completion evidence: Pending.
+- Completion evidence: 40 full regression tests passed. See DM-04_REPORT.md for the real local provider run.
 - GitHub checkpoint: Pending DM-04 verification.
-- Current status: BACKLOG.
+- Current status: DONE.
 
 ## DM-05 — Production readiness
 
