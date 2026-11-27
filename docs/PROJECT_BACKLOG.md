@@ -19,9 +19,9 @@ Project → Epic → Story → Task → Subtask. Each task implements one bounde
 - Implementation requirements: Use pypdf and UTF-8 readers with typed invalid-input errors.
 - Acceptance criteria: Three formats retain source boundaries and empty content is rejected.
 - Required tests (DM-01.01.01-V): Valid, malformed and empty fixture tests.
-- Completion evidence: Pending.
+- Completion evidence: 8 ingestion tests passed, including all supported formats, locators and invalid input.
 - GitHub checkpoint: Pending DM-01 verification.
-- Current status: BACKLOG.
+- Current status: DONE.
 
 #### DM-01.01.02 — Chunk and index documents
 
@@ -34,9 +34,9 @@ Project → Epic → Story → Task → Subtask. Each task implements one bounde
 - Implementation requirements: Use overlap, stable IDs, metadata and consistent embedding model.
 - Acceptance criteria: Reopen the index and verify duplicate ingestion is idempotent.
 - Required tests (DM-01.01.02-V): Chunk boundary and persistence integration tests.
-- Completion evidence: Pending.
+- Completion evidence: Chunk boundary, stable ID, duplicate ingestion and persistence tests passed.
 - GitHub checkpoint: Pending DM-01 verification.
-- Current status: BACKLOG.
+- Current status: DONE.
 
 #### DM-01.01.03 — Generate grounded CLI answers
 
@@ -49,9 +49,9 @@ Project → Epic → Story → Task → Subtask. Each task implements one bounde
 - Implementation requirements: Use dense search, local LLM prompt and CLI subcommands.
 - Acceptance criteria: Known question returns the expected source locator with the actual provider.
 - Required tests (DM-01.01.03-V): CLI smoke and invalid citation tests.
-- Completion evidence: Pending.
+- Completion evidence: Local model returned a validated citation in the end-to-end CLI smoke.
 - GitHub checkpoint: Pending DM-01 verification.
-- Current status: BACKLOG.
+- Current status: DONE.
 
 ## DM-02 — Advanced retrieval
 

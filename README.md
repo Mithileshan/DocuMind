@@ -2,9 +2,9 @@
 
 ## Project status
 
-**Under Development — Phase 0: Project Planning and Repository Initialization**
+**Under Development — Phase 1: Core RAG CLI Verified Locally**
 
-This repository contains the project plan. The architecture, features, and evaluation below describe future work.
+The [working CLI](#working-cli) implements the core retrieval pipeline. The original project scope, expected results, and planned evaluation appear below.
 
 ## Project overview
 
@@ -67,3 +67,23 @@ Python, LangChain, ChromaDB, an open-source LLM, FastAPI, and Streamlit.
 ## Phase 1 planning
 
 See the [architecture](docs/ARCHITECTURE.md), [development backlog](docs/PROJECT_BACKLOG.md), [agent assignments](docs/AGENT_ASSIGNMENTS.md), [milestone gates](docs/ACCEPTANCE_CRITERIA.md) and [progress tracker](docs/PROGRESS_TRACKER.md).
+
+## Working CLI
+
+The core milestone supports local PDF, TXT and Markdown ingestion, persistent dense retrieval, and extractive answers with validated source citations. Advanced retrieval, web interfaces, evaluation and deployment remain on the roadmap.
+
+Use Python 3.10 and create a virtual environment in this repository. The first ingest downloads the MiniLM embeddings model to the configured local model cache. Start a local OpenAI-compatible chat server, such as llama.cpp with Qwen2.5-0.5B-Instruct GGUF, before querying. Required server route is `POST /v1/chat/completions` with JSON-object response formatting.
+
+```powershell
+py -3.10 -m venv .venv
+.venv/Scripts/python -m pip install -e '.[test]'
+$env:DOCUMIND_LLM_URL = 'http://127.0.0.1:8080/v1'
+$env:DOCUMIND_LLM_MODEL = 'documind-local'
+New-Item -ItemType Directory -Force .documind | Out-Null
+'Full-time employees receive 22 days of vacation per year.' | Set-Content -Encoding UTF8 .documind/sample-policy.txt
+.venv/Scripts/python -m documind ingest .documind/sample-policy.txt
+.venv/Scripts/python -m documind query 'How many days of vacation do full-time employees receive per year?'
+.venv/Scripts/python -m pytest -q
+```
+
+The example configuration lists environment variables to export before running the CLI. Index data and embeddings are stored under `.documind/` by default. See the [DM-01 engineering report](docs/DM-01_REPORT.md) for verification details and limitations.
