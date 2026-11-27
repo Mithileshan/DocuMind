@@ -62,3 +62,8 @@ Python, LangChain, ChromaDB, an open-source LLM, FastAPI, and Streamlit.
 2. Build ingestion, chunking, indexing, and baseline retrieval.
 3. Add reranking, answer generation with citations, and the API and UI.
 4. Compare retrieval variants and evaluate answer quality and latency.
+
+
+## Phase 1 planning
+
+See the [architecture](docs/ARCHITECTURE.md), [development backlog](docs/PROJECT_BACKLOG.md), [agent assignments](docs/AGENT_ASSIGNMENTS.md), [milestone gates](docs/ACCEPTANCE_CRITERIA.md) and [progress tracker](docs/PROGRESS_TRACKER.md).

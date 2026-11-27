@@ -1,0 +1,3 @@
+# DocuMind contributor instructions
+
+Read the architecture, contracts and canonical backlog before implementation. Follow the epic dependency order, update progress with actual evidence and request an independent review. Keep tests reproducible with synthetic data and provider substitutes where appropriate. Verify an actual provider flow before asserting end-to-end acceptance. Document and validate new configuration in the repository-local environment. Preserve source citations, respect document privacy and never commit local environments, credentials, indexes or model artifacts. Follow the GitHub workflow for identity, checkpoints and pushes.
