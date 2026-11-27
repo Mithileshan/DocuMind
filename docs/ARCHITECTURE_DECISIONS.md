@@ -10,4 +10,4 @@ All decisions are proposed until supported by verification.
 | DM-ADR-04 reciprocal rank fusion for hybrid retrieval | Dense and sparse raw scores use different scales. Fuse ordinal ranks before reranking. | Calibrated linear mixing requires a labeled tuning set. |
 | DM-ADR-05 evaluation thresholds chosen from validation data | Quantify retrieval quality and unsupported answers without tuning on final cases. | Revisit corpus size, model checkpoint, and model-assisted grading agreement during DM-04. |
 
-Open decisions include the generation checkpoint supported by available hardware, embedding and reranker checkpoints, and evidence sufficiency thresholds. Document their exact versions and verification data at the corresponding milestones.
+DM-01 verified MiniLM embeddings and Qwen2.5-0.5B-Instruct through llama.cpp. DM-02 verified deterministic reranking without a second model. Its provisional evidence gate uses cosine similarity or lexical coverage. Threshold validation on representative cases remains open. See the [DM-02 report](DM-02_REPORT.md) for measured results and trade-offs.

@@ -68,9 +68,9 @@ Project → Epic → Story → Task → Subtask. Each task implements one bounde
 - Implementation requirements: Fuse candidate ordinal ranks and deduplicate IDs.
 - Acceptance criteria: Exact-term and semantic cases retrieve expected evidence.
 - Required tests (DM-02.01.01-V): Ranking and duplicate candidate tests.
-- Completion evidence: Pending.
+- Completion evidence: Ranking and unique candidate tests passed. Exact VPN identifier led BM25 and fused results.
 - GitHub checkpoint: Pending DM-02 verification.
-- Current status: BACKLOG.
+- Current status: DONE.
 
 #### DM-02.01.02 — Rerank and benchmark variants
 
@@ -83,9 +83,9 @@ Project → Epic → Story → Task → Subtask. Each task implements one bounde
 - Implementation requirements: Rerank fused candidates, compare chunk settings and gate unsupported answers.
 - Acceptance criteria: Same held-out cases compare retrieval methods and unsupported queries abstain.
 - Required tests (DM-02.01.02-V): Labeled benchmark and unsupported-query integration tests.
-- Completion evidence: Pending.
+- Completion evidence: 16 passing tests and measured retrieval/chunk comparison. See DM-02_REPORT.md.
 - GitHub checkpoint: Pending DM-02 verification.
-- Current status: BACKLOG.
+- Current status: DONE.
 
 ## DM-03 — Application integration
 

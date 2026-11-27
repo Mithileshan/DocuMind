@@ -2,7 +2,7 @@
 
 ## Project status
 
-**Under Development — Phase 1: Core RAG CLI Verified Locally**
+**Under Development — Phase 1: Core RAG and Advanced Retrieval**
 
 The [working CLI](#working-cli) implements the core retrieval pipeline. The original project scope, expected results, and planned evaluation appear below.
 
@@ -70,7 +70,7 @@ See the [architecture](docs/ARCHITECTURE.md), [development backlog](docs/PROJECT
 
 ## Working CLI
 
-The core milestone supports local PDF, TXT and Markdown ingestion, persistent dense retrieval, and extractive answers with validated source citations. Advanced retrieval, web interfaces, evaluation and deployment remain on the roadmap.
+The core milestone supports local PDF, TXT and Markdown ingestion, persistent dense or hybrid retrieval, and extractive answers with validated source citations. Web interfaces, answer evaluation and deployment remain on the roadmap.
 
 Use Python 3.10 and create a virtual environment in this repository. The first ingest downloads the MiniLM embeddings model to the configured local model cache. Start a local OpenAI-compatible chat server, such as llama.cpp with Qwen2.5-0.5B-Instruct GGUF, before querying. Required server route is `POST /v1/chat/completions` with JSON-object response formatting.
 
@@ -87,3 +87,6 @@ New-Item -ItemType Directory -Force .documind | Out-Null
 ```
 
 The example configuration lists environment variables to export before running the CLI. Index data and embeddings are stored under `.documind/` by default. See the [DM-01 engineering report](docs/DM-01_REPORT.md) for verification details and limitations.
+
+
+Use `--mode` on a query to choose `dense`, `bm25`, `hybrid`, or `reranked` (default). See the [DM-02 engineering report](docs/DM-02_REPORT.md) to reproduce the retrieval comparison.

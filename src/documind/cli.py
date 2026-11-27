@@ -9,6 +9,7 @@ from .chunking import chunk_document
 from .generation import LocalChat, ProviderError, answer_question
 from .index import Index, LocalMiniLM
 from .ingestion import parse_document
+from .retrieval import MODES, retrieve
 
 
 def main() -> None:
@@ -19,6 +20,7 @@ def main() -> None:
     query = commands.add_parser("query", help="Find a grounded answer in the index.")
     query.add_argument("question")
     query.add_argument("--top-k", type=int, default=5)
+    query.add_argument("--mode", choices=MODES, default="reranked")
     options = parser.parse_args()
     directory = Path(os.getenv("DOCUMIND_DATA_DIR", ".documind"))
     cache = Path(os.getenv("DOCUMIND_MODEL_CACHE", str(directory / "models")))
@@ -41,7 +43,7 @@ def main() -> None:
                 raise ValueError("Provide a question of 1–2000 characters and top-k from 1 to 20.")
             index = Index(directory / "index", LocalMiniLM(cache))
             started = perf_counter()
-            hits = index.search(question, options.top_k)
+            hits = retrieve(index, question, options.top_k, options.mode)
             retrieved = perf_counter()
             chat = LocalChat(
                 os.getenv("DOCUMIND_LLM_URL", "http://127.0.0.1:8080/v1"),

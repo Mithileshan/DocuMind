@@ -77,3 +77,12 @@ class Index:
                 strict=True,
             ), start=1)
         ]
+
+    def all_chunks(self) -> list[Chunk]:
+        result = self.collection.get(include=["documents", "metadatas"])
+        return [
+            Chunk(id=chunk_id, text=text, **meta)
+            for chunk_id, text, meta in zip(
+                result["ids"], result["documents"], result["metadatas"], strict=True,
+            )
+        ]

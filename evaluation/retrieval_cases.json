@@ -1,0 +1,66 @@
+{
+  "documents": [
+    {
+      "filename": "leave.txt",
+      "text": "People Operations manages benefits, onboarding, and employee records. Submit routine requests in the employee portal before contacting the team. Full-time employees receive 22 days of paid vacation per year. Unused leave carries over only when local policy allows it. Managers review coverage for the requested dates before approving time off."
+    },
+    {
+      "filename": "access.txt",
+      "text": "Staff connect to the internal network remotely through the managed VPN. Security keys are required when signing in, and the first connection may take two minutes. VPN-042 means the device certificate has expired. Request a certificate renewal through the support portal and reconnect after the device profile refreshes."
+    },
+    {
+      "filename": "network.txt",
+      "text": "VPN-024 means the assigned remote gateway is unreachable. Switch to the backup gateway and try again before opening an incident. VPN-043 means the connection was rate limited. Wait five minutes before reconnecting. For security, the help desk will never ask anyone to send a password by email."
+    },
+    {
+      "filename": "equipment.txt",
+      "text": "The equipment team tracks laptops, monitors, power adapters, and other assigned assets. Return a damaged laptop to the equipment counter in Building C. Borrowed power adapters must be returned within one business day. Keep the ticket number until all accessories have been recorded."
+    },
+    {
+      "filename": "finance.txt",
+      "text": "Submit meal receipts with the travel expense report. Finance reimburses domestic travel meals up to 65 dollars per day. The cap excludes lodging and transportation. Attach an itemized receipt for each expense and include the event or project name when entering the claim."
+    },
+    {
+      "filename": "backup.txt",
+      "text": "The backup system protects shared files in the finance and engineering drives. The system retains daily backups for 30 days. Monthly snapshots remain available for one year. Recovery time varies by the amount of data requested. Open a help desk request to begin a restoration."
+    }
+  ],
+  "queries": [
+    {
+      "id": "vacation",
+      "question": "What is the annual holiday allowance for full-time employees?",
+      "document": "leave.txt",
+      "evidence": "Full-time employees receive 22 days of paid vacation per year."
+    },
+    {
+      "id": "certificate",
+      "question": "What does VPN-042 mean?",
+      "document": "access.txt",
+      "evidence": "VPN-042 means the device certificate has expired."
+    },
+    {
+      "id": "rate-limit",
+      "question": "What does VPN-043 mean?",
+      "document": "network.txt",
+      "evidence": "VPN-043 means the connection was rate limited."
+    },
+    {
+      "id": "equipment",
+      "question": "Where should I turn in a broken company laptop?",
+      "document": "equipment.txt",
+      "evidence": "Return a damaged laptop to the equipment counter in Building C."
+    },
+    {
+      "id": "finance",
+      "question": "What is the daily maximum for reimbursed meals on local business trips?",
+      "document": "finance.txt",
+      "evidence": "Finance reimburses domestic travel meals up to 65 dollars per day."
+    },
+    {
+      "id": "backup",
+      "question": "How long does the system keep daily backups?",
+      "document": "backup.txt",
+      "evidence": "The system retains daily backups for 30 days."
+    }
+  ]
+}
