@@ -188,3 +188,51 @@ Project → Epic → Story → Task → Subtask. Each task implements one bounde
 - Completion evidence: See [deployment verification](GEMINI_RELEASE.md) and the [successful hosted run](https://github.com/Mithileshan/DocuMind/actions/runs/46091172938).
 - GitHub checkpoint: Deployment checkpoint d3526ea.
 - Current status: DONE.
+
+## Development roles
+
+Role ownership for planned work. These assignments describe responsibilities for future implementation and review.
+
+| Role | Responsibilities and milestones |
+|---|---|
+| A0 Project Manager | Own dependencies, assign work, verify epic gates and maintain trackers. |
+| A1 System Architect | Own contracts, ADRs, storage and component boundaries. |
+| A2 Core Engineer | DM-01 extraction, chunking, storage, CLI and working vertical slice. |
+| A3 AI/ML Engineer | DM-02 dense and sparse ranking, reranker and experiments. |
+| A4 Backend Engineer | DM-03 FastAPI endpoints, provider wiring and typed errors. |
+| A5 Frontend Engineer | DM-03 Streamlit upload, query and citation flows. |
+| A6 QA Engineer | Epic smoke tests, DM-04 benchmark and regression tests. |
+| A7 DevOps Engineer | DM-05 environment, Docker, CI and demonstration verification. |
+| A8 Reviewer and Documentation Engineer | Independent checkpoint review, evidence and technical interview notes. |
+
+A0 schedules one dependency-ready task at a time. A8 reviews the resulting changes and A6 reviews test evidence before an epic checkpoint.
+
+## Milestone roadmap
+
+All implementation milestones are planned.
+
+| Order | Epic | Dependency | Cumulative scope estimate |
+|---|---|---|---|
+| 1 | DM-01 Core RAG | Verified planning checkpoint | 60% |
+| 2 | DM-02 Advanced retrieval | DM-01 | 75% |
+| 3 | DM-03 FastAPI and Streamlit | DM-02 | 85% |
+| 4 | DM-04 Evaluation and reliability | DM-03 | 95% |
+| 5 | DM-05 Production readiness | DM-04 | 100% |
+
+Progress is measured by accepted tasks. Proposed repository layout follows.
+
+```text
+DocuMind/
+  src/documind/     ingestion, retrieval, generation, service, CLI, API
+  frontend/         Streamlit entry point
+  tests/            unit, integration and fixtures
+  evaluation/       labeled questions and benchmark entry point
+  docs/             design, backlog and verification
+  .github/workflows/
+  .env.example
+  pyproject.toml
+  Dockerfile
+  compose.yaml
+  AGENTS.md
+  README.md
+```

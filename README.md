@@ -64,9 +64,9 @@ Python, LangChain, ChromaDB, an open-source LLM, FastAPI, and Streamlit.
 4. Compare retrieval variants and evaluate answer quality and latency.
 
 
-## Phase 1 planning
+## Project documentation
 
-See the [architecture](docs/ARCHITECTURE.md), [development backlog](docs/PROJECT_BACKLOG.md), [agent assignments](docs/AGENT_ASSIGNMENTS.md), [milestone gates](docs/ACCEPTANCE_CRITERIA.md) and [progress tracker](docs/PROGRESS_TRACKER.md).
+See the [architecture](docs/ARCHITECTURE.md), [development backlog](docs/PROJECT_BACKLOG.md), [milestone gates](docs/ACCEPTANCE_CRITERIA.md) and [progress tracker](docs/PROGRESS_TRACKER.md).
 
 ## Working CLI
 
@@ -124,3 +124,9 @@ Run `python -m evaluation.end_to_end` with the local chat server running to comp
 ## Deployment and smoke demo
 
 See the [deployment guide](docs/DEPLOYMENT.md) for a pinned local model, dependency constraints, Docker Compose and the repeatable smoke demo. The container and local demos use the same API and Streamlit entry points. The [hosted verification](https://github.com/Mithileshan/DocuMind/actions/runs/46091172938) passed the test suite, container build, runtime smoke and index persistence after restart. The final quality regression retained 27/28 correct answers and citations and 22/22 correct unsupported abstentions. For an unresolved policy conflict, the UI shows the competing passages and asks which scope, date, or version applies. See the [release report](docs/GEMINI_RELEASE.md) for measured conflict coverage and limits.
+
+## Results
+
+DocuMind answered a question about a synthetic vacation policy and cited the exact line in the source document.
+
+![DocuMind Streamlit answering a vacation policy question and citing the source line](docs/images/documind-cited-answer.png)
