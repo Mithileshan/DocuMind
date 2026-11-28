@@ -170,9 +170,9 @@ Project → Epic → Story → Task → Subtask. Each task implements one bounde
 - Implementation requirements: Pin dependencies, persist index data and run tests in CI.
 - Acceptance criteria: Build and start containers and exercise the documented demo.
 - Required tests (DM-05.01.01-V): Clean build, CI and container smoke.
-- Completion evidence: Pending.
-- GitHub checkpoint: Pending DM-05 verification.
-- Current status: BACKLOG.
+- Completion evidence: See [deployment verification](GEMINI_RELEASE.md) and the [successful hosted run](https://github.com/Mithileshan/DocuMind/actions/runs/46091172938).
+- GitHub checkpoint: Deployment checkpoint d3526ea.
+- Current status: DONE.
 
 #### DM-05.01.02 — Document verified behavior
 
@@ -185,6 +185,6 @@ Project → Epic → Story → Task → Subtask. Each task implements one bounde
 - Implementation requirements: Record actual commands, algorithms, alternatives and failures.
 - Acceptance criteria: A reviewer can reproduce the demo using documented steps.
 - Required tests (DM-05.01.02-V): Documentation walkthrough and final remote verification.
-- Completion evidence: Pending.
-- GitHub checkpoint: Pending DM-05 verification.
-- Current status: BACKLOG.
+- Completion evidence: See [deployment verification](GEMINI_RELEASE.md) and the [successful hosted run](https://github.com/Mithileshan/DocuMind/actions/runs/46091172938).
+- GitHub checkpoint: Deployment checkpoint d3526ea.
+- Current status: DONE.

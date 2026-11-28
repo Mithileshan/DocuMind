@@ -19,3 +19,12 @@ Gemini selected one policy on all three unresolved ambiguity cases (0/3 correct 
 End-to-end latency was 14.98 seconds median and 29.26 seconds p95, including deliberate free-tier request spacing and any provider delays. These timings describe the paced evaluation.
 
 The local regression suite passed 63 tests. Streamlit AppTest against live FastAPI and Gemini verified document upload, a cited answer and an unsupported-question abstention. The dependency consistency check passed. Hosted Docker build and restart verification is tracked by the deployment workflow.
+
+## Deployment verification and interview guide
+
+GitHub Actions verified the locked install, regression suite, container build, runtime upload/query/abstention smoke and Chroma persistence across an API restart. The hosted container smoke uses a controlled provider, and the separate Windows AppTest used live Gemini. [Successful GitHub Actions run](https://github.com/Mithileshan/DocuMind/actions/runs/46091172938)
+
+- Ask how a passage can be retrieved and still be rejected before generation. The initial lexical prescreen excluded all 18 answerable misses. Compare candidate ranks, prescreen output and the final citation before changing retrieval.
+- Ask how exact excerpts limit fabricated citations. Gemini returns a source ID and quote. The API verifies a verbatim span, then uses the stored chunk metadata for the locator. This does not verify that the chosen policy matches an unspecified scope.
+- Ask how to debug a conflict. Inspect the top passages and their scope. In the three unresolved cases both conflicting policies were retrieved at ranks one and two, so increasing K alone is unlikely to help.
+- Ask what deployment evidence is portable. CI verifies the container and persisted index using a controlled transport. The live smoke separately tests the selected hosted service and handles its quota and availability variability.

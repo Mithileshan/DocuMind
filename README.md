@@ -2,7 +2,7 @@
 
 ## Project status
 
-**Under Development — Phase 1: Application and Held-Out Evaluation Verified**
+**Phase 1 — Gemini integration and deployment verified. Policy ambiguity remains open.**
 
 The [working CLI](#working-cli) implements the core retrieval pipeline. The original project scope, expected results, and planned evaluation appear below.
 
@@ -123,4 +123,4 @@ Run `python -m evaluation.end_to_end` with the local chat server running to comp
 
 ## Deployment and smoke demo
 
-See the [deployment guide](docs/DEPLOYMENT.md) for a pinned local model, dependency constraints, Docker Compose and the repeatable smoke demo. The container and local demos use the same API and Streamlit entry points.
+See the [deployment guide](docs/DEPLOYMENT.md) for a pinned local model, dependency constraints, Docker Compose and the repeatable smoke demo. The container and local demos use the same API and Streamlit entry points. The [hosted verification](https://github.com/Mithileshan/DocuMind/actions/runs/46091172938) passed the test suite, container build, runtime smoke and index persistence after restart. In the fresh RAG confirmation, Gemini answered and cited 27/28 answerable questions and abstained on 22/22 unsupported questions, but selected a policy on all three unresolved ambiguity cases.
