@@ -1,0 +1,8 @@
+*
+!pyproject.toml
+!requirements.lock
+!src/
+!src/documind/
+!src/documind/*.py
+!frontend/
+!frontend/streamlit_app.py

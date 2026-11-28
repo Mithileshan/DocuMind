@@ -72,11 +72,11 @@ See the [architecture](docs/ARCHITECTURE.md), [development backlog](docs/PROJECT
 
 The core milestone supports local PDF, TXT and Markdown ingestion, persistent dense or hybrid retrieval, and extractive answers with validated source citations. Deployment preparation remains on the roadmap.
 
-Use Python 3.10 and create a virtual environment in this repository. The first ingest downloads the MiniLM embeddings model to the configured local model cache. Start a local OpenAI-compatible chat server, such as llama.cpp with Qwen2.5-0.5B-Instruct GGUF, before querying. Required server route is `POST /v1/chat/completions` with JSON-object response formatting.
+Use Python 3.10 and create a virtual environment in this repository. The first ingest downloads the MiniLM embeddings model to the configured local model cache. Start a local OpenAI-compatible chat server, such as llama.cpp with Qwen3 4B GGUF, before querying. Required server route is `POST /v1/chat/completions` with JSON-object response formatting.
 
 ```powershell
 py -3.10 -m venv .venv
-.venv/Scripts/python -m pip install -e '.[app,test]'
+.venv/Scripts/python -m pip install -c requirements.lock -e '.[app,test]'
 $env:DOCUMIND_LLM_URL = 'http://127.0.0.1:8080/v1'
 $env:DOCUMIND_LLM_MODEL = 'documind-local'
 New-Item -ItemType Directory -Force .documind | Out-Null
@@ -91,6 +91,10 @@ The example configuration lists environment variables to export before running t
 
 Use `--mode` on a query to choose `dense`, `bm25`, `hybrid`, or `reranked` (default). See the [DM-02 engineering report](docs/DM-02_REPORT.md) to reproduce the retrieval comparison.
 
+
+## Model selection
+
+Gemini 3.1 Flash-Lite passed the standalone benchmark with 19/20 correct answers, 19/20 correct citations and 10/10 unsupported abstentions. The application supports Gemini as an explicit opt-in and Qwen3 4B for offline use. The [deployment guide](docs/DEPLOYMENT.md) includes both setup paths. See the [standalone benchmark](evaluation/MODEL_BENCHMARK.md) and [RAG release evidence](docs/GEMINI_RELEASE.md) for the separate quality gates.
 
 ## FastAPI and Streamlit
 
@@ -115,3 +119,8 @@ Upload a document, select **Index document**, then enter a question. The interfa
 ## Evaluation
 
 Run `python -m evaluation.end_to_end` with the local chat server running to compare dense and reranked hybrid modes on the held-out synthetic fixture. Both modes had Recall@3 of 1.0000, Precision@3 of 0.3333, MRR@3 of 1.0000, and relevant answers on 8/8 answerable questions. Each mode correctly abstained on 2/4 unsupported questions. The [DM-04 report](docs/DM-04_REPORT.md) documents the rubric, actual local timings and failure cases.
+
+
+## Deployment and smoke demo
+
+See the [deployment guide](docs/DEPLOYMENT.md) for a pinned local model, dependency constraints, Docker Compose and the repeatable smoke demo. The container and local demos use the same API and Streamlit entry points.
