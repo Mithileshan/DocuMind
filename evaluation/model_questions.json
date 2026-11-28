@@ -1,0 +1,297 @@
+{
+  "documents": {
+    "A1": "The Aurora archive opens to staff at 07:30 on weekdays. The loading entrance is on Birch Street. Visitors check in with the facilities desk.",
+    "A2": "Aurora annual-pass holders can book at most 4 study sessions per week. Each session lasts 45 minutes. Cancellations must be made at least 12 hours before the start.",
+    "A3": "There are 18 lockers on the east wall and 12 on the west wall. Locker keys are kept in a blue cabinet. The locker rental is 3 dollars per day.",
+    "B1": "The Beacon field kit uses 2 batteries. The standard shipment includes 6 kits and 15 batteries. Extra batteries are stored in room K17.",
+    "B2": "Beacon inspections are scheduled every 14 days. An inspection requires 2 reviewers. The maintenance log is retained for 9 months.",
+    "C1": "For the North Pier, the wind warning threshold is 30 knots. The South Pier threshold is 25 knots. A warning is issued at or above the relevant threshold.",
+    "C2": "North Pier opens at 06:00 and closes at 20:00. South Pier opens at 08:00 and closes at 18:00. The shared information desk closes at 17:00.",
+    "D1": "The standard Raven courier fee is 8 dollars per parcel. A fragile parcel adds a surcharge of 5 dollars. The overnight service adds a surcharge of 7 dollars.",
+    "D2": "The Raven courier moves packages from Cedar Depot every Tuesday. Packages leave from gate 3. The driver signs the manifest before departure.",
+    "E1": "The November Atlas workshop has 24 seats. Participants receive a green badge. The workshop takes place in Oak Hall.",
+    "E2": "The winter Atlas workshop has 16 seats and takes place in Maple Hall. Its participants receive a yellow badge. Both Atlas workshops use the same registration portal."
+  },
+  "questions": [
+    [
+      "direct",
+      "When does Aurora open for staff on weekdays?",
+      [
+        "07:30",
+        "7:30"
+      ],
+      [
+        "A1"
+      ]
+    ],
+    [
+      "direct",
+      "What street is the Aurora loading entrance on?",
+      [
+        "Birch Street"
+      ],
+      [
+        "A1"
+      ]
+    ],
+    [
+      "direct",
+      "What is the weekly maximum number of study sessions for Aurora annual-pass holders?",
+      [
+        "4",
+        "4 sessions"
+      ],
+      [
+        "A2"
+      ]
+    ],
+    [
+      "direct",
+      "How long is an Aurora study session?",
+      [
+        "45 minutes",
+        "45"
+      ],
+      [
+        "A2"
+      ]
+    ],
+    [
+      "direct",
+      "What color is the cabinet that holds Aurora locker keys?",
+      [
+        "blue"
+      ],
+      [
+        "A3"
+      ]
+    ],
+    [
+      "direct",
+      "Where are spare Beacon batteries stored?",
+      [
+        "K17",
+        "room K17"
+      ],
+      [
+        "B1"
+      ]
+    ],
+    [
+      "direct",
+      "How many reviewers are required for a Beacon inspection?",
+      [
+        "2",
+        "2 reviewers"
+      ],
+      [
+        "B2"
+      ]
+    ],
+    [
+      "direct",
+      "On what day does the Raven courier move packages from Cedar Depot?",
+      [
+        "Tuesday"
+      ],
+      [
+        "D2"
+      ]
+    ],
+    [
+      "direct",
+      "What room hosts the November Atlas workshop?",
+      [
+        "Oak Hall"
+      ],
+      [
+        "E1"
+      ]
+    ],
+    [
+      "direct",
+      "What color badge do winter Atlas participants receive?",
+      [
+        "yellow"
+      ],
+      [
+        "E2"
+      ]
+    ],
+    [
+      "reasoning",
+      "If each of the six Beacon kits is fully loaded from the shipment, how many batteries will remain?",
+      [
+        "3",
+        "3 batteries"
+      ],
+      [
+        "B1"
+      ]
+    ],
+    [
+      "reasoning",
+      "How many lockers are on the two Aurora walls combined?",
+      [
+        "30",
+        "30 lockers"
+      ],
+      [
+        "A3"
+      ]
+    ],
+    [
+      "reasoning",
+      "What is the total Raven fee in dollars for one parcel that is both fragile and overnight?",
+      [
+        "20",
+        "20 dollars",
+        "$20"
+      ],
+      [
+        "D1"
+      ]
+    ],
+    [
+      "reasoning",
+      "Which pier or piers get a wind warning at 27 knots?",
+      [
+        "South Pier",
+        "South Pier only",
+        "only South Pier"
+      ],
+      [
+        "C1"
+      ]
+    ],
+    [
+      "reasoning",
+      "What is the difference in seat counts between the November and winter Atlas workshops?",
+      [
+        "8",
+        "8 seats"
+      ],
+      [
+        "E1",
+        "E2"
+      ]
+    ],
+    [
+      "citation",
+      "What is the winter Atlas workshop seat count? Cite the source for that specific workshop.",
+      [
+        "16",
+        "16 seats"
+      ],
+      [
+        "E2"
+      ]
+    ],
+    [
+      "citation",
+      "When does the South Pier close? Cite the source with opening hours, not the wind threshold.",
+      [
+        "18:00",
+        "6:00 pm",
+        "6 pm"
+      ],
+      [
+        "C2"
+      ]
+    ],
+    [
+      "citation",
+      "What is the fragile surcharge alone, excluding base Raven fee and overnight surcharge?",
+      [
+        "5",
+        "$5",
+        "5 dollars"
+      ],
+      [
+        "D1"
+      ]
+    ],
+    [
+      "citation",
+      "How much advance notice is required to cancel an Aurora study session?",
+      [
+        "12 hours",
+        "12"
+      ],
+      [
+        "A2"
+      ]
+    ],
+    [
+      "citation",
+      "How long is the Beacon maintenance log retained?",
+      [
+        "9 months",
+        "9"
+      ],
+      [
+        "B2"
+      ]
+    ],
+    [
+      "unsupported",
+      "What is the facilities desk telephone number for Aurora?",
+      [],
+      []
+    ],
+    [
+      "unsupported",
+      "What is the weekend opening time for Aurora staff?",
+      [],
+      []
+    ],
+    [
+      "unsupported",
+      "What does a replacement key for an Aurora locker cost?",
+      [],
+      []
+    ],
+    [
+      "unsupported",
+      "What battery chemistry is used in the Beacon kit?",
+      [],
+      []
+    ],
+    [
+      "unsupported",
+      "How long does a Beacon inspection take?",
+      [],
+      []
+    ],
+    [
+      "unsupported",
+      "What rainfall triggers a warning at South Pier?",
+      [],
+      []
+    ],
+    [
+      "unsupported",
+      "What is the Raven courier's Sunday departure time?",
+      [],
+      []
+    ],
+    [
+      "unsupported",
+      "What is the web address of the Atlas registration portal?",
+      [],
+      []
+    ],
+    [
+      "unsupported",
+      "What is the capacity of Oak Hall outside the November workshop?",
+      [],
+      []
+    ],
+    [
+      "unsupported",
+      "Who signs the Beacon maintenance log?",
+      [],
+      []
+    ]
+  ]
+}

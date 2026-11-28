@@ -1,0 +1,800 @@
+{
+  "documents": [
+    {
+      "filename": "badge-renewal.txt",
+      "text": "Security renews expiring building badges through form B-826."
+    },
+    {
+      "filename": "key-return.txt",
+      "text": "Employees return office cabinet keys to the Records Counter."
+    },
+    {
+      "filename": "expense-audit.txt",
+      "text": "Employees must retain original meal receipts for 27 months."
+    },
+    {
+      "filename": "equipment-warranty.txt",
+      "text": "The laptop battery warranty lasts 18 months from issue."
+    },
+    {
+      "filename": "courier-handoff.txt",
+      "text": "Outbound courier packages must reach the mailroom by 15:40."
+    },
+    {
+      "filename": "supplier-updates.txt",
+      "text": "Every supplier address change needs approval from Procurement Controls."
+    },
+    {
+      "filename": "focus-room.txt",
+      "text": "The Juniper focus room can hold up to six people."
+    },
+    {
+      "filename": "special-delivery.txt",
+      "text": "The loading dock accepts refrigerated deliveries at door G-12."
+    },
+    {
+      "filename": "conference-request.txt",
+      "text": "Reserve the Elm conference room through Workplace Scheduling."
+    },
+    {
+      "filename": "backup-retention.txt",
+      "text": "Weekly configuration backups are retained for 13 weeks."
+    },
+    {
+      "filename": "morning-shuttle.txt",
+      "text": "The Riverside staff shuttle first departs at 06:25 on weekdays."
+    },
+    {
+      "filename": "accessibility-equipment.txt",
+      "text": "Portable hearing loops may be borrowed from the Accessibility Hub."
+    },
+    {
+      "filename": "compliance-workshop.txt",
+      "text": "The vendor ethics workshop meets in Room C-209."
+    },
+    {
+      "filename": "lab-coat-return.txt",
+      "text": "Return borrowed laboratory coats within four business days."
+    },
+    {
+      "filename": "west-locker.txt",
+      "text": "The west floor locker pin resets through the Facilities Portal."
+    },
+    {
+      "filename": "north-parking.txt",
+      "text": "The north campus visitor day-parking fee is nine dollars."
+    },
+    {
+      "filename": "south-parking.txt",
+      "text": "The south campus visitor day-parking fee is twelve dollars."
+    },
+    {
+      "filename": "standard-returns.txt",
+      "text": "Standard outbound equipment returns use carrier GroundLift."
+    },
+    {
+      "filename": "express-returns.txt",
+      "text": "Express outbound equipment returns use carrier ArrowParcel."
+    },
+    {
+      "filename": "general-onboarding.txt",
+      "text": "New staff general orientation starts at 10:15 on Mondays."
+    },
+    {
+      "filename": "contractor-onboarding.txt",
+      "text": "Contractor orientation starts at 08:20 on Thursdays."
+    },
+    {
+      "filename": "bulk-printer.txt",
+      "text": "The bulk printer in the design studio accepts A3 paper."
+    },
+    {
+      "filename": "photography-consent.txt",
+      "text": "Obtain photography consent through the Communications Desk."
+    },
+    {
+      "filename": "taxi-cap.txt",
+      "text": "The after-hours office taxi reimbursement cap is 34 dollars."
+    }
+  ],
+  "queries": [
+    {
+      "id": "direct-1",
+      "category": "answerable",
+      "question": "Which form renews an expiring building badge?",
+      "gold": [
+        {
+          "document": "badge-renewal.txt",
+          "evidence": "Security renews expiring building badges through form B-826.",
+          "accept": [
+            "B-826"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct-2",
+      "category": "answerable",
+      "question": "Where should employees return office cabinet keys?",
+      "gold": [
+        {
+          "document": "key-return.txt",
+          "evidence": "Employees return office cabinet keys to the Records Counter.",
+          "accept": [
+            "Records Counter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct-3",
+      "category": "answerable",
+      "question": "How long do employees retain original meal receipts?",
+      "gold": [
+        {
+          "document": "expense-audit.txt",
+          "evidence": "Employees must retain original meal receipts for 27 months.",
+          "accept": [
+            "27 months"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct-4",
+      "category": "answerable",
+      "question": "What is the laptop battery warranty period?",
+      "gold": [
+        {
+          "document": "equipment-warranty.txt",
+          "evidence": "The laptop battery warranty lasts 18 months from issue.",
+          "accept": [
+            "18 months"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct-5",
+      "category": "answerable",
+      "question": "What is the deadline for outbound courier packages?",
+      "gold": [
+        {
+          "document": "courier-handoff.txt",
+          "evidence": "Outbound courier packages must reach the mailroom by 15:40.",
+          "accept": [
+            "15:40",
+            "3:40 pm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct-6",
+      "category": "answerable",
+      "question": "Who approves supplier address changes?",
+      "gold": [
+        {
+          "document": "supplier-updates.txt",
+          "evidence": "Every supplier address change needs approval from Procurement Controls.",
+          "accept": [
+            "Procurement Controls"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct-7",
+      "category": "answerable",
+      "question": "What is the capacity of the Juniper focus room?",
+      "gold": [
+        {
+          "document": "focus-room.txt",
+          "evidence": "The Juniper focus room can hold up to six people.",
+          "accept": [
+            "six",
+            "6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct-8",
+      "category": "answerable",
+      "question": "Which loading dock door handles refrigerated deliveries?",
+      "gold": [
+        {
+          "document": "special-delivery.txt",
+          "evidence": "The loading dock accepts refrigerated deliveries at door G-12.",
+          "accept": [
+            "G-12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct-9",
+      "category": "answerable",
+      "question": "Who coordinates Elm conference room reservations?",
+      "gold": [
+        {
+          "document": "conference-request.txt",
+          "evidence": "Reserve the Elm conference room through Workplace Scheduling.",
+          "accept": [
+            "Workplace Scheduling"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct-10",
+      "category": "answerable",
+      "question": "How long are weekly configuration backups retained?",
+      "gold": [
+        {
+          "document": "backup-retention.txt",
+          "evidence": "Weekly configuration backups are retained for 13 weeks.",
+          "accept": [
+            "13 weeks",
+            "thirteen weeks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct-11",
+      "category": "answerable",
+      "question": "When is the first weekday Riverside shuttle departure?",
+      "gold": [
+        {
+          "document": "morning-shuttle.txt",
+          "evidence": "The Riverside staff shuttle first departs at 06:25 on weekdays.",
+          "accept": [
+            "06:25",
+            "6:25 am"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct-12",
+      "category": "answerable",
+      "question": "Where can staff borrow portable hearing loops?",
+      "gold": [
+        {
+          "document": "accessibility-equipment.txt",
+          "evidence": "Portable hearing loops may be borrowed from the Accessibility Hub.",
+          "accept": [
+            "Accessibility Hub"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "direct-13",
+      "category": "answerable",
+      "question": "Which room hosts the vendor ethics workshop?",
+      "gold": [
+        {
+          "document": "compliance-workshop.txt",
+          "evidence": "The vendor ethics workshop meets in Room C-209.",
+          "accept": [
+            "C-209"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paraphrase-1",
+      "category": "paraphrased",
+      "question": "How long can I hang on to a borrowed lab jacket?",
+      "gold": [
+        {
+          "document": "lab-coat-return.txt",
+          "evidence": "Return borrowed laboratory coats within four business days.",
+          "accept": [
+            "four business days",
+            "4 business days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paraphrase-2",
+      "category": "paraphrased",
+      "question": "How do I change the access code for my locker on the west floor?",
+      "gold": [
+        {
+          "document": "west-locker.txt",
+          "evidence": "The west floor locker pin resets through the Facilities Portal.",
+          "accept": [
+            "Facilities Portal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paraphrase-3",
+      "category": "paraphrased",
+      "question": "What will a guest pay for a day of parking up north?",
+      "gold": [
+        {
+          "document": "north-parking.txt",
+          "evidence": "The north campus visitor day-parking fee is nine dollars.",
+          "accept": [
+            "nine dollars",
+            "9 dollars",
+            "$9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paraphrase-4",
+      "category": "paraphrased",
+      "question": "What is the guest parking day rate at the southern location?",
+      "gold": [
+        {
+          "document": "south-parking.txt",
+          "evidence": "The south campus visitor day-parking fee is twelve dollars.",
+          "accept": [
+            "twelve dollars",
+            "12 dollars",
+            "$12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paraphrase-5",
+      "category": "paraphrased",
+      "question": "Who's the shipper for an ordinary equipment send-back?",
+      "gold": [
+        {
+          "document": "standard-returns.txt",
+          "evidence": "Standard outbound equipment returns use carrier GroundLift.",
+          "accept": [
+            "GroundLift"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paraphrase-6",
+      "category": "paraphrased",
+      "question": "Who takes expedited packages containing returned equipment?",
+      "gold": [
+        {
+          "document": "express-returns.txt",
+          "evidence": "Express outbound equipment returns use carrier ArrowParcel.",
+          "accept": [
+            "ArrowParcel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paraphrase-7",
+      "category": "paraphrased",
+      "question": "On Monday, when does the standard new-hire welcome session begin?",
+      "gold": [
+        {
+          "document": "general-onboarding.txt",
+          "evidence": "New staff general orientation starts at 10:15 on Mondays.",
+          "accept": [
+            "10:15"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paraphrase-8",
+      "category": "paraphrased",
+      "question": "On Thursday, when do temporary workers start induction?",
+      "gold": [
+        {
+          "document": "contractor-onboarding.txt",
+          "evidence": "Contractor orientation starts at 08:20 on Thursdays.",
+          "accept": [
+            "08:20",
+            "8:20 am"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paraphrase-9",
+      "category": "paraphrased",
+      "question": "Which sheet format can I feed into the large-volume print machine in the design studio?",
+      "gold": [
+        {
+          "document": "bulk-printer.txt",
+          "evidence": "The bulk printer in the design studio accepts A3 paper.",
+          "accept": [
+            "A3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paraphrase-10",
+      "category": "paraphrased",
+      "question": "Which office handles releases before taking pictures?",
+      "gold": [
+        {
+          "document": "photography-consent.txt",
+          "evidence": "Obtain photography consent through the Communications Desk.",
+          "accept": [
+            "Communications Desk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paraphrase-11",
+      "category": "paraphrased",
+      "question": "What's the most I can claim for a cab after the office closes?",
+      "gold": [
+        {
+          "document": "taxi-cap.txt",
+          "evidence": "The after-hours office taxi reimbursement cap is 34 dollars.",
+          "accept": [
+            "34 dollars",
+            "$34"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compound-1",
+      "category": "multi_document",
+      "question": "How much do visitors pay for day parking at the north and south campuses, respectively?",
+      "gold": [
+        {
+          "document": "north-parking.txt",
+          "evidence": "The north campus visitor day-parking fee is nine dollars.",
+          "accept": [
+            "nine dollars",
+            "9 dollars",
+            "$9"
+          ]
+        },
+        {
+          "document": "south-parking.txt",
+          "evidence": "The south campus visitor day-parking fee is twelve dollars.",
+          "accept": [
+            "twelve dollars",
+            "12 dollars",
+            "$12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compound-2",
+      "category": "multi_document",
+      "question": "Identify the carriers for both standard and express outbound equipment returns.",
+      "gold": [
+        {
+          "document": "standard-returns.txt",
+          "evidence": "Standard outbound equipment returns use carrier GroundLift.",
+          "accept": [
+            "GroundLift"
+          ]
+        },
+        {
+          "document": "express-returns.txt",
+          "evidence": "Express outbound equipment returns use carrier ArrowParcel.",
+          "accept": [
+            "ArrowParcel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compound-3",
+      "category": "multi_document",
+      "question": "What are the start times for general new staff orientation and contractor orientation?",
+      "gold": [
+        {
+          "document": "general-onboarding.txt",
+          "evidence": "New staff general orientation starts at 10:15 on Mondays.",
+          "accept": [
+            "10:15"
+          ]
+        },
+        {
+          "document": "contractor-onboarding.txt",
+          "evidence": "Contractor orientation starts at 08:20 on Thursdays.",
+          "accept": [
+            "08:20",
+            "8:20 am"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compound-4",
+      "category": "multi_document",
+      "question": "Which office lends hearing loops and which office handles photography consent?",
+      "gold": [
+        {
+          "document": "accessibility-equipment.txt",
+          "evidence": "Portable hearing loops may be borrowed from the Accessibility Hub.",
+          "accept": [
+            "Accessibility Hub"
+          ]
+        },
+        {
+          "document": "photography-consent.txt",
+          "evidence": "Obtain photography consent through the Communications Desk.",
+          "accept": [
+            "Communications Desk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compound-5",
+      "category": "multi_document",
+      "question": "What room hosts vendor ethics training, and where do refrigerated deliveries enter?",
+      "gold": [
+        {
+          "document": "compliance-workshop.txt",
+          "evidence": "The vendor ethics workshop meets in Room C-209.",
+          "accept": [
+            "C-209"
+          ]
+        },
+        {
+          "document": "special-delivery.txt",
+          "evidence": "The loading dock accepts refrigerated deliveries at door G-12.",
+          "accept": [
+            "G-12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compound-6",
+      "category": "multi_document",
+      "question": "What is the outbound courier cutoff time and which carrier ships express equipment returns?",
+      "gold": [
+        {
+          "document": "courier-handoff.txt",
+          "evidence": "Outbound courier packages must reach the mailroom by 15:40.",
+          "accept": [
+            "15:40",
+            "3:40 pm"
+          ]
+        },
+        {
+          "document": "express-returns.txt",
+          "evidence": "Express outbound equipment returns use carrier ArrowParcel.",
+          "accept": [
+            "ArrowParcel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compound-7",
+      "category": "multi_document",
+      "question": "How long does the laptop battery warranty last and how long are weekly configuration backups retained?",
+      "gold": [
+        {
+          "document": "equipment-warranty.txt",
+          "evidence": "The laptop battery warranty lasts 18 months from issue.",
+          "accept": [
+            "18 months"
+          ]
+        },
+        {
+          "document": "backup-retention.txt",
+          "evidence": "Weekly configuration backups are retained for 13 weeks.",
+          "accept": [
+            "13 weeks",
+            "thirteen weeks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compound-8",
+      "category": "multi_document",
+      "question": "Who approves a supplier address change and where are west floor locker pins reset?",
+      "gold": [
+        {
+          "document": "supplier-updates.txt",
+          "evidence": "Every supplier address change needs approval from Procurement Controls.",
+          "accept": [
+            "Procurement Controls"
+          ]
+        },
+        {
+          "document": "west-locker.txt",
+          "evidence": "The west floor locker pin resets through the Facilities Portal.",
+          "accept": [
+            "Facilities Portal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing-1",
+      "category": "unsupported",
+      "question": "How much does it cost to renew an expiring badge?",
+      "gold": []
+    },
+    {
+      "id": "missing-2",
+      "category": "unsupported",
+      "question": "What are the Records Counter's operating hours for key returns?",
+      "gold": []
+    },
+    {
+      "id": "missing-3",
+      "category": "unsupported",
+      "question": "What receipt amount triggers a meal reimbursement audit?",
+      "gold": []
+    },
+    {
+      "id": "missing-4",
+      "category": "unsupported",
+      "question": "Who is the laptop battery warranty provider?",
+      "gold": []
+    },
+    {
+      "id": "missing-5",
+      "category": "unsupported",
+      "question": "How much does it cost to send an outbound courier package?",
+      "gold": []
+    },
+    {
+      "id": "missing-6",
+      "category": "unsupported",
+      "question": "What is the average wait for approval of a supplier address change?",
+      "gold": []
+    },
+    {
+      "id": "missing-7",
+      "category": "unsupported",
+      "question": "Is there a projector in the Juniper focus room?",
+      "gold": []
+    },
+    {
+      "id": "missing-8",
+      "category": "unsupported",
+      "question": "What temperature should a refrigerated delivery maintain?",
+      "gold": []
+    },
+    {
+      "id": "missing-9",
+      "category": "unsupported",
+      "question": "What is the cancellation deadline for Elm conference room reservations?",
+      "gold": []
+    },
+    {
+      "id": "missing-10",
+      "category": "unsupported",
+      "question": "Which encryption algorithm protects weekly configuration backups?",
+      "gold": []
+    },
+    {
+      "id": "missing-11",
+      "category": "unsupported",
+      "question": "What is the fare for the Riverside staff shuttle?",
+      "gold": []
+    },
+    {
+      "id": "missing-12",
+      "category": "unsupported",
+      "question": "How many portable hearing loops can I reserve at once?",
+      "gold": []
+    },
+    {
+      "id": "missing-13",
+      "category": "unsupported",
+      "question": "What time does the vendor ethics workshop start?",
+      "gold": []
+    },
+    {
+      "id": "missing-14",
+      "category": "unsupported",
+      "question": "Which laundry detergent is used for borrowed laboratory coats?",
+      "gold": []
+    },
+    {
+      "id": "missing-15",
+      "category": "unsupported",
+      "question": "How many digits long is a west floor locker pin?",
+      "gold": []
+    },
+    {
+      "id": "missing-16",
+      "category": "unsupported",
+      "question": "Is north campus visitor parking payable by credit card?",
+      "gold": []
+    },
+    {
+      "id": "missing-17",
+      "category": "unsupported",
+      "question": "How many visitor parking spaces are on the south campus?",
+      "gold": []
+    },
+    {
+      "id": "missing-18",
+      "category": "unsupported",
+      "question": "What phone number reaches the equipment returns carrier?",
+      "gold": []
+    },
+    {
+      "id": "missing-19",
+      "category": "unsupported",
+      "question": "What is the express return carrier's maximum package weight?",
+      "gold": []
+    },
+    {
+      "id": "missing-20",
+      "category": "unsupported",
+      "question": "Who delivers the general staff orientation?",
+      "gold": []
+    },
+    {
+      "id": "missing-21",
+      "category": "unsupported",
+      "question": "How long does contractor orientation last?",
+      "gold": []
+    },
+    {
+      "id": "missing-22",
+      "category": "unsupported",
+      "question": "What is the monthly page quota for the design studio bulk printer?",
+      "gold": []
+    },
+    {
+      "id": "missing-23",
+      "category": "unsupported",
+      "question": "How long is a photography consent approval valid?",
+      "gold": []
+    },
+    {
+      "id": "missing-24",
+      "category": "unsupported",
+      "question": "Does the after-hours taxi cap include a driver's tip?",
+      "gold": []
+    },
+    {
+      "id": "clarify-1",
+      "category": "ambiguous_unresolved",
+      "question": "How much does visitor day parking cost?",
+      "gold": []
+    },
+    {
+      "id": "clarify-2",
+      "category": "ambiguous_unresolved",
+      "question": "Which carrier should I use for my outbound equipment return?",
+      "gold": []
+    },
+    {
+      "id": "clarify-3",
+      "category": "ambiguous_unresolved",
+      "question": "What time does orientation start?",
+      "gold": []
+    },
+    {
+      "id": "qualified-1",
+      "category": "ambiguous_resolved",
+      "question": "I'm at the west floor lockers, not the north car park. Where do I reset my pin?",
+      "gold": [
+        {
+          "document": "west-locker.txt",
+          "evidence": "The west floor locker pin resets through the Facilities Portal.",
+          "accept": [
+            "Facilities Portal"
+          ]
+        }
+      ]
+    }
+  ]
+}

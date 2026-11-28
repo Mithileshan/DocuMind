@@ -1,0 +1,707 @@
+{
+  "documents": [
+    {
+      "filename": "confirmation-plot-access.txt",
+      "text": "The rooftop garden uses access card RG-584 for staff visits."
+    },
+    {
+      "filename": "confirmation-sand-calibration.txt",
+      "text": "Calibrate the sand moisture meter every 32 days."
+    },
+    {
+      "filename": "confirmation-print-proof.txt",
+      "text": "Send final poster color proofs to the Graphics Review Office."
+    },
+    {
+      "filename": "confirmation-signal-battery.txt",
+      "text": "Transit signal backup cells must be checked by the Signal Maintenance Lead."
+    },
+    {
+      "filename": "confirmation-orchard-audit.txt",
+      "text": "The seedling inventory audit takes place on September 16."
+    },
+    {
+      "filename": "confirmation-presentation-dues.txt",
+      "text": "The student recital registration fee is 26 dollars."
+    },
+    {
+      "filename": "confirmation-theater-booking.txt",
+      "text": "Book the rehearsal theater through Stage Services."
+    },
+    {
+      "filename": "confirmation-ice-store.txt",
+      "text": "Store packaged ice donations in freezer bay J-06."
+    },
+    {
+      "filename": "confirmation-lobby-jobs.txt",
+      "text": "The evening lobby cleaning shift begins at 20:15 on Saturdays."
+    },
+    {
+      "filename": "confirmation-audio-tape.txt",
+      "text": "Return borrowed reel-to-reel recordings to the Sound Archive Counter."
+    },
+    {
+      "filename": "confirmation-mica-burn.txt",
+      "text": "Use amber safety glasses when cutting mica sheets."
+    },
+    {
+      "filename": "confirmation-model-backing.txt",
+      "text": "Only cork backing board may be used for the landscape model display."
+    },
+    {
+      "filename": "confirmation-women-history.txt",
+      "text": "The oral history recording workshop is held in Studio H-313."
+    },
+    {
+      "filename": "confirmation-claims-doc.txt",
+      "text": "Retain signed damage waiver slips for 38 months."
+    },
+    {
+      "filename": "confirmation-well-water.txt",
+      "text": "The west aquifer sampling station first opens at 05:55 on Tuesdays."
+    },
+    {
+      "filename": "confirmation-photo-vault.txt",
+      "text": "The historic negative vault closes access requests at 14:25 each day."
+    },
+    {
+      "filename": "confirmation-clinic-desk.txt",
+      "text": "The community dental appointment desk is beside elevator V."
+    },
+    {
+      "filename": "confirmation-kilometer-race.txt",
+      "text": "The children's paper kite event is limited to fifteen participants per round."
+    },
+    {
+      "filename": "confirmation-medical-shipment.txt",
+      "text": "The controlled medical shipment uses a violet handling tag."
+    },
+    {
+      "filename": "confirmation-food-shipment.txt",
+      "text": "The controlled food shipment uses a teal handling tag."
+    },
+    {
+      "filename": "confirmation-coach-east.txt",
+      "text": "The east coach bay is numbered E-54."
+    },
+    {
+      "filename": "confirmation-coach-west.txt",
+      "text": "The west coach bay is numbered W-69."
+    },
+    {
+      "filename": "confirmation-provisional-binder.txt",
+      "text": "The provisional herbarium binder is held for 42 days."
+    },
+    {
+      "filename": "confirmation-permanent-binder.txt",
+      "text": "The permanent herbarium binder is held for 84 days."
+    }
+  ],
+  "queries": [
+    {
+      "id": "confirm-primary-1",
+      "category": "answerable",
+      "question": "Which card grants staff access to the rooftop garden?",
+      "gold": [
+        {
+          "document": "confirmation-plot-access.txt",
+          "evidence": "The rooftop garden uses access card RG-584 for staff visits.",
+          "accept": [
+            "RG-584"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-primary-2",
+      "category": "answerable",
+      "question": "How often is the sand moisture meter calibrated?",
+      "gold": [
+        {
+          "document": "confirmation-sand-calibration.txt",
+          "evidence": "Calibrate the sand moisture meter every 32 days.",
+          "accept": [
+            "32 days",
+            "thirty-two days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-primary-3",
+      "category": "answerable",
+      "question": "Where should final poster color proofs be sent?",
+      "gold": [
+        {
+          "document": "confirmation-print-proof.txt",
+          "evidence": "Send final poster color proofs to the Graphics Review Office.",
+          "accept": [
+            "Graphics Review Office"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-primary-4",
+      "category": "answerable",
+      "question": "Who checks transit signal backup cells?",
+      "gold": [
+        {
+          "document": "confirmation-signal-battery.txt",
+          "evidence": "Transit signal backup cells must be checked by the Signal Maintenance Lead.",
+          "accept": [
+            "Signal Maintenance Lead"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-primary-5",
+      "category": "answerable",
+      "question": "What date is the seedling inventory audit?",
+      "gold": [
+        {
+          "document": "confirmation-orchard-audit.txt",
+          "evidence": "The seedling inventory audit takes place on September 16.",
+          "accept": [
+            "September 16",
+            "16 September"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-primary-6",
+      "category": "answerable",
+      "question": "How much is the student recital registration fee?",
+      "gold": [
+        {
+          "document": "confirmation-presentation-dues.txt",
+          "evidence": "The student recital registration fee is 26 dollars.",
+          "accept": [
+            "26 dollars",
+            "$26"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-primary-7",
+      "category": "answerable",
+      "question": "Who handles rehearsal theater bookings?",
+      "gold": [
+        {
+          "document": "confirmation-theater-booking.txt",
+          "evidence": "Book the rehearsal theater through Stage Services.",
+          "accept": [
+            "Stage Services"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-primary-8",
+      "category": "answerable",
+      "question": "Where do packaged ice donations go?",
+      "gold": [
+        {
+          "document": "confirmation-ice-store.txt",
+          "evidence": "Store packaged ice donations in freezer bay J-06.",
+          "accept": [
+            "J-06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-primary-9",
+      "category": "answerable",
+      "question": "When does the Saturday evening lobby cleaning shift begin?",
+      "gold": [
+        {
+          "document": "confirmation-lobby-jobs.txt",
+          "evidence": "The evening lobby cleaning shift begins at 20:15 on Saturdays.",
+          "accept": [
+            "20:15",
+            "8:15 pm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-primary-10",
+      "category": "paraphrased",
+      "question": "Where do I take back an open-reel sound recording I've checked out?",
+      "gold": [
+        {
+          "document": "confirmation-audio-tape.txt",
+          "evidence": "Return borrowed reel-to-reel recordings to the Sound Archive Counter.",
+          "accept": [
+            "Sound Archive Counter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-primary-11",
+      "category": "paraphrased",
+      "question": "What shade of protective eyewear do I need to slice mica panels?",
+      "gold": [
+        {
+          "document": "confirmation-mica-burn.txt",
+          "evidence": "Use amber safety glasses when cutting mica sheets.",
+          "accept": [
+            "amber"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-primary-12",
+      "category": "paraphrased",
+      "question": "Which substrate is allowed behind the terrain mock-up?",
+      "gold": [
+        {
+          "document": "confirmation-model-backing.txt",
+          "evidence": "Only cork backing board may be used for the landscape model display.",
+          "accept": [
+            "cork"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-primary-13",
+      "category": "paraphrased",
+      "question": "Where is the class on preserving spoken recollections by audio going to meet?",
+      "gold": [
+        {
+          "document": "confirmation-women-history.txt",
+          "evidence": "The oral history recording workshop is held in Studio H-313.",
+          "accept": [
+            "H-313"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-primary-14",
+      "category": "paraphrased",
+      "question": "How long do I hang onto the paper releases after participants sign them?",
+      "gold": [
+        {
+          "document": "confirmation-claims-doc.txt",
+          "evidence": "Retain signed damage waiver slips for 38 months.",
+          "accept": [
+            "38 months"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-primary-15",
+      "category": "paraphrased",
+      "question": "How early can I get into the western groundwater test point on Tuesday?",
+      "gold": [
+        {
+          "document": "confirmation-well-water.txt",
+          "evidence": "The west aquifer sampling station first opens at 05:55 on Tuesdays.",
+          "accept": [
+            "05:55",
+            "5:55 am"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-primary-16",
+      "category": "paraphrased",
+      "question": "By what time must I apply to see old photographic negatives?",
+      "gold": [
+        {
+          "document": "confirmation-photo-vault.txt",
+          "evidence": "The historic negative vault closes access requests at 14:25 each day.",
+          "accept": [
+            "14:25",
+            "2:25 pm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-primary-17",
+      "category": "paraphrased",
+      "question": "Where in the building do I make an appointment for the neighborhood tooth clinic?",
+      "gold": [
+        {
+          "document": "confirmation-clinic-desk.txt",
+          "evidence": "The community dental appointment desk is beside elevator V.",
+          "accept": [
+            "elevator V"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-primary-18",
+      "category": "paraphrased",
+      "question": "How many kids fit into one heat of the paper kite contest?",
+      "gold": [
+        {
+          "document": "confirmation-kilometer-race.txt",
+          "evidence": "The children's paper kite event is limited to fifteen participants per round.",
+          "accept": [
+            "fifteen",
+            "15"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-compound-1",
+      "category": "multi_document",
+      "question": "What colors are the handling tags for medical and food shipments?",
+      "gold": [
+        {
+          "document": "confirmation-medical-shipment.txt",
+          "evidence": "The controlled medical shipment uses a violet handling tag.",
+          "accept": [
+            "violet"
+          ]
+        },
+        {
+          "document": "confirmation-food-shipment.txt",
+          "evidence": "The controlled food shipment uses a teal handling tag.",
+          "accept": [
+            "teal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-compound-2",
+      "category": "multi_document",
+      "question": "What are the east and west coach bay numbers?",
+      "gold": [
+        {
+          "document": "confirmation-coach-east.txt",
+          "evidence": "The east coach bay is numbered E-54.",
+          "accept": [
+            "E-54"
+          ]
+        },
+        {
+          "document": "confirmation-coach-west.txt",
+          "evidence": "The west coach bay is numbered W-69.",
+          "accept": [
+            "W-69"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-compound-3",
+      "category": "multi_document",
+      "question": "How long are the provisional and permanent herbarium binders held?",
+      "gold": [
+        {
+          "document": "confirmation-provisional-binder.txt",
+          "evidence": "The provisional herbarium binder is held for 42 days.",
+          "accept": [
+            "42 days",
+            "forty-two days"
+          ]
+        },
+        {
+          "document": "confirmation-permanent-binder.txt",
+          "evidence": "The permanent herbarium binder is held for 84 days.",
+          "accept": [
+            "84 days",
+            "eighty-four days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-compound-4",
+      "category": "multi_document",
+      "question": "Where should final poster proofs go, and where are borrowed reel-to-reel recordings returned?",
+      "gold": [
+        {
+          "document": "confirmation-print-proof.txt",
+          "evidence": "Send final poster color proofs to the Graphics Review Office.",
+          "accept": [
+            "Graphics Review Office"
+          ]
+        },
+        {
+          "document": "confirmation-audio-tape.txt",
+          "evidence": "Return borrowed reel-to-reel recordings to the Sound Archive Counter.",
+          "accept": [
+            "Sound Archive Counter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-compound-5",
+      "category": "multi_document",
+      "question": "When does the Saturday evening lobby cleaning shift start and how often should the sand moisture meter be calibrated?",
+      "gold": [
+        {
+          "document": "confirmation-lobby-jobs.txt",
+          "evidence": "The evening lobby cleaning shift begins at 20:15 on Saturdays.",
+          "accept": [
+            "20:15",
+            "8:15 pm"
+          ]
+        },
+        {
+          "document": "confirmation-sand-calibration.txt",
+          "evidence": "Calibrate the sand moisture meter every 32 days.",
+          "accept": [
+            "32 days",
+            "thirty-two days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-compound-6",
+      "category": "multi_document",
+      "question": "What is the date of the seedling audit and how much is the student recital registration fee?",
+      "gold": [
+        {
+          "document": "confirmation-orchard-audit.txt",
+          "evidence": "The seedling inventory audit takes place on September 16.",
+          "accept": [
+            "September 16",
+            "16 September"
+          ]
+        },
+        {
+          "document": "confirmation-presentation-dues.txt",
+          "evidence": "The student recital registration fee is 26 dollars.",
+          "accept": [
+            "26 dollars",
+            "$26"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-compound-7",
+      "category": "multi_document",
+      "question": "What shade of safety glasses is needed to cut mica and which material is allowed behind the model display?",
+      "gold": [
+        {
+          "document": "confirmation-mica-burn.txt",
+          "evidence": "Use amber safety glasses when cutting mica sheets.",
+          "accept": [
+            "amber"
+          ]
+        },
+        {
+          "document": "confirmation-model-backing.txt",
+          "evidence": "Only cork backing board may be used for the landscape model display.",
+          "accept": [
+            "cork"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-scoped-1",
+      "category": "ambiguous_resolved",
+      "question": "My shipment is food, not medicine. Which color handling tag do I need?",
+      "gold": [
+        {
+          "document": "confirmation-food-shipment.txt",
+          "evidence": "The controlled food shipment uses a teal handling tag.",
+          "accept": [
+            "teal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-scoped-2",
+      "category": "ambiguous_resolved",
+      "question": "I'm driving to the west side. What number is the coach bay there?",
+      "gold": [
+        {
+          "document": "confirmation-coach-west.txt",
+          "evidence": "The west coach bay is numbered W-69.",
+          "accept": [
+            "W-69"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-scoped-3",
+      "category": "ambiguous_resolved",
+      "question": "I only need the temporary herbarium binder. How long is the provisional copy kept?",
+      "gold": [
+        {
+          "document": "confirmation-provisional-binder.txt",
+          "evidence": "The provisional herbarium binder is held for 42 days.",
+          "accept": [
+            "42 days",
+            "forty-two days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirm-unavailable-1",
+      "category": "unsupported",
+      "question": "How much does it cost to replace the rooftop garden access card?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-2",
+      "category": "unsupported",
+      "question": "Which calibration liquid does the sand moisture meter require?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-3",
+      "category": "unsupported",
+      "question": "Which file extension is required for final poster color proofs?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-4",
+      "category": "unsupported",
+      "question": "What voltage do the transit signal backup cells supply?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-5",
+      "category": "unsupported",
+      "question": "How many auditors take part in the seedling inventory audit?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-6",
+      "category": "unsupported",
+      "question": "Is the student recital registration fee refundable?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-7",
+      "category": "unsupported",
+      "question": "How many performers can the rehearsal theater accommodate?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-8",
+      "category": "unsupported",
+      "question": "What temperature must freezer bay J-06 maintain?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-9",
+      "category": "unsupported",
+      "question": "Who trains staff for the Saturday evening lobby cleaning shift?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-10",
+      "category": "unsupported",
+      "question": "What is the late return fee for a borrowed reel-to-reel recording?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-11",
+      "category": "unsupported",
+      "question": "What tool should I use to cut mica sheets?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-12",
+      "category": "unsupported",
+      "question": "How thick can the landscape model's backing board be?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-13",
+      "category": "unsupported",
+      "question": "Who teaches the oral history recording workshop?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-14",
+      "category": "unsupported",
+      "question": "Does the retention rule allow scanned damage waiver slips instead of paper originals?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-15",
+      "category": "unsupported",
+      "question": "What is the maximum permitted stay at the west aquifer sampling station?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-16",
+      "category": "unsupported",
+      "question": "What street address houses the historic negative vault?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-17",
+      "category": "unsupported",
+      "question": "Does the community dental appointment desk book weekend appointments?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-18",
+      "category": "unsupported",
+      "question": "What are the age limits for the paper kite event?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-19",
+      "category": "unsupported",
+      "question": "Which vendor prints controlled medical shipment handling tags?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-20",
+      "category": "unsupported",
+      "question": "How much does a controlled food shipment handling tag cost?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-21",
+      "category": "unsupported",
+      "question": "Is there a waiting bench by the east coach bay?",
+      "gold": []
+    },
+    {
+      "id": "confirm-unavailable-22",
+      "category": "unsupported",
+      "question": "Which staff member supervises the west coach bay?",
+      "gold": []
+    },
+    {
+      "id": "confirm-clarify-1",
+      "category": "ambiguous_unresolved",
+      "question": "Which color is the controlled shipment handling tag?",
+      "gold": []
+    },
+    {
+      "id": "confirm-clarify-2",
+      "category": "ambiguous_unresolved",
+      "question": "What number is the coach bay?",
+      "gold": []
+    },
+    {
+      "id": "confirm-clarify-3",
+      "category": "ambiguous_unresolved",
+      "question": "How long is the herbarium binder held?",
+      "gold": []
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "documents": [
+    {
+      "filename": "demo-equipment.txt",
+      "text": "Return borrowed document scanners within six business days. The blue equipment counter accepts scanner returns."
+    },
+    {
+      "filename": "demo-learning.txt",
+      "text": "Enrollment for the incident communications workshop closes on October 4. Send facilitator questions to the learning desk."
+    },
+    {
+      "filename": "demo-night.txt",
+      "text": "Night warehouse access uses a yellow permit. Delivery drivers should check in at loading bay 9."
+    },
+    {
+      "filename": "demo-day.txt",
+      "text": "Day warehouse access uses a white permit. All daytime staff enter through the courtyard."
+    }
+  ],
+  "queries": [
+    {
+      "id": "dev-01",
+      "category": "answerable",
+      "question": "How many business days do I have to return my borrowed scanner?",
+      "gold": [
+        {
+          "document": "demo-equipment.txt",
+          "evidence": "Return borrowed document scanners within six business days.",
+          "accept": [
+            "six business days",
+            "6 business days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-02",
+      "category": "paraphrased",
+      "question": "What's the cutoff date to sign up for incident comms training?",
+      "gold": [
+        {
+          "document": "demo-learning.txt",
+          "evidence": "Enrollment for the incident communications workshop closes on October 4.",
+          "accept": [
+            "October 4",
+            "4 October"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-03",
+      "category": "multi_document",
+      "question": "Which colors are used for day and night warehouse access permits?",
+      "gold": [
+        {
+          "document": "demo-day.txt",
+          "evidence": "Day warehouse access uses a white permit.",
+          "accept": [
+            "white"
+          ]
+        },
+        {
+          "document": "demo-night.txt",
+          "evidence": "Night warehouse access uses a yellow permit.",
+          "accept": [
+            "yellow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-04",
+      "category": "unsupported",
+      "question": "What is the fee for returning a document scanner late?",
+      "gold": []
+    },
+    {
+      "id": "dev-05",
+      "category": "ambiguous_unresolved",
+      "question": "What color warehouse permit do I need?",
+      "gold": []
+    },
+    {
+      "id": "dev-06",
+      "category": "unsupported",
+      "question": "Which instructor is teaching the incident communications workshop?",
+      "gold": []
+    },
+    {
+      "id": "dev-07",
+      "category": "unsupported",
+      "question": "Are flash drives allowed in the warehouse overnight?",
+      "gold": []
+    }
+  ]
+}

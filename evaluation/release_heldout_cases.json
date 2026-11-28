@@ -1,0 +1,749 @@
+{
+  "documents": [
+    {
+      "filename": "air-filtration.txt",
+      "text": "Replace the greenhouse intake filter every 16 weeks."
+    },
+    {
+      "filename": "specimen-loans.txt",
+      "text": "Address museum specimen loan requests to the Collection Registrar."
+    },
+    {
+      "filename": "fleet-inspection.txt",
+      "text": "Schedule an electric cart brake inspection through form FL-672."
+    },
+    {
+      "filename": "audio-checkout.txt",
+      "text": "Borrowed field microphones must be returned to booth M-18."
+    },
+    {
+      "filename": "kiln-shifts.txt",
+      "text": "The evening ceramics kiln shift starts at 17:45 on Fridays."
+    },
+    {
+      "filename": "courtyard-lights.txt",
+      "text": "The courtyard floodlights automatically switch off at 22:10."
+    },
+    {
+      "filename": "greenhouse-booking.txt",
+      "text": "Request a greenhouse tour reservation through Visitor Programs."
+    },
+    {
+      "filename": "metalwork-fee.txt",
+      "text": "The metalworking studio charges 17 dollars for a replacement locker tag."
+    },
+    {
+      "filename": "catalog-review.txt",
+      "text": "The drawing digitization catalog review takes place in Gallery 4."
+    },
+    {
+      "filename": "storm-briefing.txt",
+      "text": "Attendance at the flood response briefing closes on April 23."
+    },
+    {
+      "filename": "rope-loan.txt",
+      "text": "Climbing safety ropes may be borrowed from the Field Gear Depot."
+    },
+    {
+      "filename": "instrument-tune.txt",
+      "text": "Reserve a piano technician through Performing Arts Operations."
+    },
+    {
+      "filename": "ceramics-material.txt",
+      "text": "The small ceramics kiln accepts stoneware clay only."
+    },
+    {
+      "filename": "reading-room.txt",
+      "text": "The manuscript reading room seats up to eight researchers."
+    },
+    {
+      "filename": "harbor-meeting.txt",
+      "text": "The waterfront maintenance briefing begins at 06:35 on Wednesdays."
+    },
+    {
+      "filename": "exhibit-draft.txt",
+      "text": "Submit draft exhibition captions to the Editorial Studio."
+    },
+    {
+      "filename": "indoor-map.txt",
+      "text": "The indoor trail map QR sign is mounted beside the eastern stairs."
+    },
+    {
+      "filename": "bronze-plates.txt",
+      "text": "The conservation workshop inventories bronze plates every 19 days."
+    },
+    {
+      "filename": "indoor-drone.txt",
+      "text": "Indoor drone practice sessions require a gray access card."
+    },
+    {
+      "filename": "outdoor-drone.txt",
+      "text": "Outdoor drone practice sessions require an orange access card."
+    },
+    {
+      "filename": "freight-inbound.txt",
+      "text": "Inbound freight deliveries at the preservation annex enter through gate K-14."
+    },
+    {
+      "filename": "freight-outbound.txt",
+      "text": "Outbound freight collections at the preservation annex depart from gate K-29."
+    },
+    {
+      "filename": "digital-permits.txt",
+      "text": "Digital exhibit photography permits expire after 11 days."
+    },
+    {
+      "filename": "print-permits.txt",
+      "text": "Print exhibit photography permits expire after 21 days."
+    }
+  ],
+  "queries": [
+    {
+      "id": "release-source-1",
+      "category": "answerable",
+      "question": "How often should staff replace the greenhouse intake filter?",
+      "gold": [
+        {
+          "document": "air-filtration.txt",
+          "evidence": "Replace the greenhouse intake filter every 16 weeks.",
+          "accept": [
+            "16 weeks",
+            "sixteen weeks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-source-2",
+      "category": "answerable",
+      "question": "Who receives museum specimen loan requests?",
+      "gold": [
+        {
+          "document": "specimen-loans.txt",
+          "evidence": "Address museum specimen loan requests to the Collection Registrar.",
+          "accept": [
+            "Collection Registrar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-source-3",
+      "category": "answerable",
+      "question": "Which form schedules an electric cart brake inspection?",
+      "gold": [
+        {
+          "document": "fleet-inspection.txt",
+          "evidence": "Schedule an electric cart brake inspection through form FL-672.",
+          "accept": [
+            "FL-672"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-source-4",
+      "category": "answerable",
+      "question": "Where must borrowers return field microphones?",
+      "gold": [
+        {
+          "document": "audio-checkout.txt",
+          "evidence": "Borrowed field microphones must be returned to booth M-18.",
+          "accept": [
+            "M-18"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-source-5",
+      "category": "answerable",
+      "question": "When does the Friday evening ceramics kiln shift start?",
+      "gold": [
+        {
+          "document": "kiln-shifts.txt",
+          "evidence": "The evening ceramics kiln shift starts at 17:45 on Fridays.",
+          "accept": [
+            "17:45",
+            "5:45 pm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-source-6",
+      "category": "answerable",
+      "question": "When do the courtyard floodlights switch off each night?",
+      "gold": [
+        {
+          "document": "courtyard-lights.txt",
+          "evidence": "The courtyard floodlights automatically switch off at 22:10.",
+          "accept": [
+            "22:10",
+            "10:10 pm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-source-7",
+      "category": "answerable",
+      "question": "Who handles greenhouse tour reservations?",
+      "gold": [
+        {
+          "document": "greenhouse-booking.txt",
+          "evidence": "Request a greenhouse tour reservation through Visitor Programs.",
+          "accept": [
+            "Visitor Programs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-source-8",
+      "category": "answerable",
+      "question": "How much does the metalworking studio charge for a replacement locker tag?",
+      "gold": [
+        {
+          "document": "metalwork-fee.txt",
+          "evidence": "The metalworking studio charges 17 dollars for a replacement locker tag.",
+          "accept": [
+            "17 dollars",
+            "$17"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-source-9",
+      "category": "answerable",
+      "question": "Where does the drawing digitization catalog review take place?",
+      "gold": [
+        {
+          "document": "catalog-review.txt",
+          "evidence": "The drawing digitization catalog review takes place in Gallery 4.",
+          "accept": [
+            "Gallery 4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-source-10",
+      "category": "paraphrased",
+      "question": "What's the final day to sign up for the high-water emergency session?",
+      "gold": [
+        {
+          "document": "storm-briefing.txt",
+          "evidence": "Attendance at the flood response briefing closes on April 23.",
+          "accept": [
+            "April 23",
+            "23 April"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-source-11",
+      "category": "paraphrased",
+      "question": "Who lends protective lines for staff climbing trips?",
+      "gold": [
+        {
+          "document": "rope-loan.txt",
+          "evidence": "Climbing safety ropes may be borrowed from the Field Gear Depot.",
+          "accept": [
+            "Field Gear Depot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-source-12",
+      "category": "paraphrased",
+      "question": "Which group arranges a specialist to tune a keyboard instrument?",
+      "gold": [
+        {
+          "document": "instrument-tune.txt",
+          "evidence": "Reserve a piano technician through Performing Arts Operations.",
+          "accept": [
+            "Performing Arts Operations"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-source-13",
+      "category": "paraphrased",
+      "question": "Which clay body is allowed inside the compact firing oven?",
+      "gold": [
+        {
+          "document": "ceramics-material.txt",
+          "evidence": "The small ceramics kiln accepts stoneware clay only.",
+          "accept": [
+            "stoneware"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-source-14",
+      "category": "paraphrased",
+      "question": "How many scholars can work simultaneously in the place for consulting original manuscripts?",
+      "gold": [
+        {
+          "document": "reading-room.txt",
+          "evidence": "The manuscript reading room seats up to eight researchers.",
+          "accept": [
+            "eight",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-source-15",
+      "category": "paraphrased",
+      "question": "When is the midweek start for the harbor upkeep meeting?",
+      "gold": [
+        {
+          "document": "harbor-meeting.txt",
+          "evidence": "The waterfront maintenance briefing begins at 06:35 on Wednesdays.",
+          "accept": [
+            "06:35",
+            "6:35 am"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-source-16",
+      "category": "paraphrased",
+      "question": "Where should I send preliminary wall-label wording for a show?",
+      "gold": [
+        {
+          "document": "exhibit-draft.txt",
+          "evidence": "Submit draft exhibition captions to the Editorial Studio.",
+          "accept": [
+            "Editorial Studio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-source-17",
+      "category": "paraphrased",
+      "question": "Where is the scannable route guide for the interior path posted?",
+      "gold": [
+        {
+          "document": "indoor-map.txt",
+          "evidence": "The indoor trail map QR sign is mounted beside the eastern stairs.",
+          "accept": [
+            "eastern stairs",
+            "east stairs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-source-18",
+      "category": "paraphrased",
+      "question": "How frequently does the preservation studio count its bronze sheets?",
+      "gold": [
+        {
+          "document": "bronze-plates.txt",
+          "evidence": "The conservation workshop inventories bronze plates every 19 days.",
+          "accept": [
+            "19 days",
+            "nineteen days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-compound-1",
+      "category": "multi_document",
+      "question": "What colors are required for indoor and outdoor drone practice cards?",
+      "gold": [
+        {
+          "document": "indoor-drone.txt",
+          "evidence": "Indoor drone practice sessions require a gray access card.",
+          "accept": [
+            "gray",
+            "grey"
+          ]
+        },
+        {
+          "document": "outdoor-drone.txt",
+          "evidence": "Outdoor drone practice sessions require an orange access card.",
+          "accept": [
+            "orange"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-compound-2",
+      "category": "multi_document",
+      "question": "Which gates handle inbound and outbound freight at the preservation annex?",
+      "gold": [
+        {
+          "document": "freight-inbound.txt",
+          "evidence": "Inbound freight deliveries at the preservation annex enter through gate K-14.",
+          "accept": [
+            "K-14"
+          ]
+        },
+        {
+          "document": "freight-outbound.txt",
+          "evidence": "Outbound freight collections at the preservation annex depart from gate K-29.",
+          "accept": [
+            "K-29"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-compound-3",
+      "category": "multi_document",
+      "question": "How long do the digital and print photography permits for exhibits last?",
+      "gold": [
+        {
+          "document": "digital-permits.txt",
+          "evidence": "Digital exhibit photography permits expire after 11 days.",
+          "accept": [
+            "11 days",
+            "eleven days"
+          ]
+        },
+        {
+          "document": "print-permits.txt",
+          "evidence": "Print exhibit photography permits expire after 21 days.",
+          "accept": [
+            "21 days",
+            "twenty-one days",
+            "twenty one days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-compound-4",
+      "category": "multi_document",
+      "question": "Who receives specimen loan requests, and which form schedules an electric cart brake inspection?",
+      "gold": [
+        {
+          "document": "specimen-loans.txt",
+          "evidence": "Address museum specimen loan requests to the Collection Registrar.",
+          "accept": [
+            "Collection Registrar"
+          ]
+        },
+        {
+          "document": "fleet-inspection.txt",
+          "evidence": "Schedule an electric cart brake inspection through form FL-672.",
+          "accept": [
+            "FL-672"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-compound-5",
+      "category": "multi_document",
+      "question": "Where do draft exhibition captions go, and which group arranges piano tuning?",
+      "gold": [
+        {
+          "document": "exhibit-draft.txt",
+          "evidence": "Submit draft exhibition captions to the Editorial Studio.",
+          "accept": [
+            "Editorial Studio"
+          ]
+        },
+        {
+          "document": "instrument-tune.txt",
+          "evidence": "Reserve a piano technician through Performing Arts Operations.",
+          "accept": [
+            "Performing Arts Operations"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-compound-6",
+      "category": "multi_document",
+      "question": "When do courtyard lights shut off and how often should greenhouse filters be replaced?",
+      "gold": [
+        {
+          "document": "courtyard-lights.txt",
+          "evidence": "The courtyard floodlights automatically switch off at 22:10.",
+          "accept": [
+            "22:10",
+            "10:10 pm"
+          ]
+        },
+        {
+          "document": "air-filtration.txt",
+          "evidence": "Replace the greenhouse intake filter every 16 weeks.",
+          "accept": [
+            "16 weeks",
+            "sixteen weeks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-compound-7",
+      "category": "multi_document",
+      "question": "Where should microphones go back, and where are climbing ropes available?",
+      "gold": [
+        {
+          "document": "audio-checkout.txt",
+          "evidence": "Borrowed field microphones must be returned to booth M-18.",
+          "accept": [
+            "M-18"
+          ]
+        },
+        {
+          "document": "rope-loan.txt",
+          "evidence": "Climbing safety ropes may be borrowed from the Field Gear Depot.",
+          "accept": [
+            "Field Gear Depot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-compound-8",
+      "category": "multi_document",
+      "question": "When is the Friday ceramics kiln shift and when is the Wednesday maintenance briefing?",
+      "gold": [
+        {
+          "document": "kiln-shifts.txt",
+          "evidence": "The evening ceramics kiln shift starts at 17:45 on Fridays.",
+          "accept": [
+            "17:45",
+            "5:45 pm"
+          ]
+        },
+        {
+          "document": "harbor-meeting.txt",
+          "evidence": "The waterfront maintenance briefing begins at 06:35 on Wednesdays.",
+          "accept": [
+            "06:35",
+            "6:35 am"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-qualified-1",
+      "category": "ambiguous_resolved",
+      "question": "I'm practicing inside. Which color card should I bring?",
+      "gold": [
+        {
+          "document": "indoor-drone.txt",
+          "evidence": "Indoor drone practice sessions require a gray access card.",
+          "accept": [
+            "gray",
+            "grey"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-qualified-2",
+      "category": "ambiguous_resolved",
+      "question": "I'm collecting a shipment leaving the annex. Which gate do I use?",
+      "gold": [
+        {
+          "document": "freight-outbound.txt",
+          "evidence": "Outbound freight collections at the preservation annex depart from gate K-29.",
+          "accept": [
+            "K-29"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-qualified-3",
+      "category": "ambiguous_resolved",
+      "question": "I'm taking pictures for a print exhibit. How long before my permit expires?",
+      "gold": [
+        {
+          "document": "print-permits.txt",
+          "evidence": "Print exhibit photography permits expire after 21 days.",
+          "accept": [
+            "21 days",
+            "twenty-one days",
+            "twenty one days"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-qualified-4",
+      "category": "ambiguous_resolved",
+      "question": "I'm replacing a tag at the metalworking studio. What's the charge?",
+      "gold": [
+        {
+          "document": "metalwork-fee.txt",
+          "evidence": "The metalworking studio charges 17 dollars for a replacement locker tag.",
+          "accept": [
+            "17 dollars",
+            "$17"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-missing-1",
+      "category": "unsupported",
+      "question": "Which supplier manufactures the greenhouse intake filter?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-2",
+      "category": "unsupported",
+      "question": "How many specimens can one museum loan request include?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-3",
+      "category": "unsupported",
+      "question": "How much does an electric cart brake inspection cost?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-4",
+      "category": "unsupported",
+      "question": "What hours is the field microphone return booth staffed?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-5",
+      "category": "unsupported",
+      "question": "Who supervises the Friday evening ceramics kiln shift?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-6",
+      "category": "unsupported",
+      "question": "Are the courtyard floodlights powered by solar panels?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-7",
+      "category": "unsupported",
+      "question": "Can guests cancel a greenhouse tour after booking?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-8",
+      "category": "unsupported",
+      "question": "Can a staff member pay for a replacement locker tag with cash?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-9",
+      "category": "unsupported",
+      "question": "Which reviewer leads the drawing digitization catalog review?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-10",
+      "category": "unsupported",
+      "question": "What is the maximum group size for the flood response briefing?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-11",
+      "category": "unsupported",
+      "question": "What is the maximum rated load of a borrowed climbing safety rope?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-12",
+      "category": "unsupported",
+      "question": "How many pianos can a technician tune on one booking?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-13",
+      "category": "unsupported",
+      "question": "What is the peak temperature of the small ceramics kiln?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-14",
+      "category": "unsupported",
+      "question": "Does the manuscript reading room provide individual desk lamps?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-15",
+      "category": "unsupported",
+      "question": "What is the room number for the waterfront maintenance briefing?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-16",
+      "category": "unsupported",
+      "question": "What file format is required for draft exhibition captions?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-17",
+      "category": "unsupported",
+      "question": "What URL does the indoor trail map QR sign resolve to?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-18",
+      "category": "unsupported",
+      "question": "What is the weight of an individual bronze plate?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-19",
+      "category": "unsupported",
+      "question": "What is the maximum flight altitude during indoor drone practice?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-20",
+      "category": "unsupported",
+      "question": "Are drone batteries supplied at outdoor practice sessions?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-21",
+      "category": "unsupported",
+      "question": "How much does an inbound freight delivery cost at the preservation annex?",
+      "gold": []
+    },
+    {
+      "id": "release-missing-22",
+      "category": "unsupported",
+      "question": "What is the maximum truck height for outbound freight at the preservation annex?",
+      "gold": []
+    },
+    {
+      "id": "release-clarify-1",
+      "category": "ambiguous_unresolved",
+      "question": "What color access card should I bring to drone practice?",
+      "gold": []
+    },
+    {
+      "id": "release-clarify-2",
+      "category": "ambiguous_unresolved",
+      "question": "Which gate handles freight at the preservation annex?",
+      "gold": []
+    },
+    {
+      "id": "release-clarify-3",
+      "category": "ambiguous_unresolved",
+      "question": "How long does an exhibit photography permit last?",
+      "gold": []
+    }
+  ]
+}
