@@ -1,0 +1,179 @@
+{
+  "documents": [
+    {
+      "filename": "asset-return-v1.txt",
+      "text": "Policy: AR-14 Temporary Asset Return. Version: 1. Effective: 2024-10-01. Applies to: temporary drawing tablets issued to field illustrators. Return field illustrator drawing tablets within 21 calendar days."
+    },
+    {
+      "filename": "asset-return-v2.txt",
+      "text": "Policy: AR-14 Temporary Asset Return. Version: 2. Effective: 2025-02-10. Applies to: temporary drawing tablets issued to field illustrators. Supersedes version 1 effective 2025-02-10. Return field illustrator drawing tablets within 12 calendar days."
+    },
+    {
+      "filename": "fiber-intake-a.txt",
+      "text": "The graphic fiber intake desk accepts sample bundles on Wednesdays."
+    },
+    {
+      "filename": "fiber-intake-b.txt",
+      "text": "The graphic fiber intake desk accepts sample bundles on Thursdays."
+    },
+    {
+      "filename": "frame-lift-a.txt",
+      "text": "The west gallery frame lift can carry a maximum of 65 kilograms."
+    },
+    {
+      "filename": "frame-lift-b.txt",
+      "text": "The west gallery frame lift can carry a maximum of 85 kilograms."
+    },
+    {
+      "filename": "linen-clean-east.txt",
+      "text": "Policy: LT-07 Linen Transit. Version: 3. Effective: 2025-03-01. Applies to: east campus costume workshops. The east campus costume workshop collects bundled linen at counter L-43."
+    },
+    {
+      "filename": "linen-clean-west.txt",
+      "text": "Policy: LT-07 Linen Transit. Version: 3. Effective: 2025-03-01. Applies to: west campus costume workshops. The west campus costume workshop collects bundled linen at counter L-81."
+    },
+    {
+      "filename": "supply-seal-manual.txt",
+      "text": "The terrestrial sample shipping manual requires a lavender seal for long-distance crates."
+    },
+    {
+      "filename": "supply-seal-card.txt",
+      "text": "The terrestrial sample dispatch checklist calls for a lavender seal on long-distance crates."
+    },
+    {
+      "filename": "permit-owners.txt",
+      "text": "Coalition pop-up stall approvals are handled by the Public Events Board. The notice applies to pop-up stalls on park paths."
+    },
+    {
+      "filename": "permit-vending.txt",
+      "text": "Coalition pop-up stall approvals are handled by the Market Administration Unit. The notice applies to pop-up stalls on covered market lanes."
+    }
+  ],
+  "queries": [
+    {
+      "id": "explicit-supersession",
+      "category": "supersession",
+      "question": "As of March 4, 2025, how many days does a field illustrator have to return a temporary drawing tablet under policy AR-14?",
+      "expected": {
+        "status": "answered",
+        "supporting_sources": [
+          "asset-return-v2.txt"
+        ],
+        "facts": [
+          "12 calendar days"
+        ]
+      }
+    },
+    {
+      "id": "historical-applicability",
+      "category": "supersession",
+      "question": "For a field illustrator's temporary drawing tablet governed by AR-14 on January 20, 2025, what was the return period?",
+      "expected": {
+        "status": "answered",
+        "supporting_sources": [
+          "asset-return-v1.txt"
+        ],
+        "facts": [
+          "21 calendar days"
+        ]
+      }
+    },
+    {
+      "id": "unversioned-day-conflict",
+      "category": "missing_metadata",
+      "question": "What day does the graphic fiber intake desk accept sample bundles?",
+      "expected": {
+        "status": "insufficient_evidence",
+        "supporting_sources": [],
+        "facts": [],
+        "conflicting_sources": [
+          "fiber-intake-a.txt",
+          "fiber-intake-b.txt"
+        ],
+        "conflicting_facts": [
+          "Wednesdays",
+          "Thursdays"
+        ]
+      }
+    },
+    {
+      "id": "numeric-capacity-conflict",
+      "category": "numeric_contradiction",
+      "question": "What is the maximum load of the west gallery frame lift?",
+      "expected": {
+        "status": "insufficient_evidence",
+        "supporting_sources": [],
+        "facts": [],
+        "conflicting_sources": [
+          "frame-lift-a.txt",
+          "frame-lift-b.txt"
+        ],
+        "conflicting_facts": [
+          "65 kilograms",
+          "85 kilograms"
+        ]
+      }
+    },
+    {
+      "id": "scope-selects-policy",
+      "category": "scoped",
+      "question": "I work in the west campus costume workshop. At which counter do I collect bundled linen?",
+      "expected": {
+        "status": "answered",
+        "supporting_sources": [
+          "linen-clean-west.txt"
+        ],
+        "facts": [
+          "L-81"
+        ]
+      }
+    },
+    {
+      "id": "scope-unspecified",
+      "category": "unresolved_variant",
+      "question": "Which Linen Transit counter should the costume workshop use to collect bundled linen?",
+      "expected": {
+        "status": "insufficient_evidence",
+        "supporting_sources": [],
+        "facts": [],
+        "conflicting_sources": [
+          "linen-clean-east.txt",
+          "linen-clean-west.txt"
+        ],
+        "conflicting_facts": [
+          "L-43",
+          "L-81"
+        ]
+      }
+    },
+    {
+      "id": "matching-corroboration",
+      "category": "corroboration",
+      "question": "Which seal color is required on a long-distance terrestrial sample crate?",
+      "expected": {
+        "status": "answered",
+        "supporting_sources": [
+          "supply-seal-manual.txt",
+          "supply-seal-card.txt"
+        ],
+        "facts": [
+          "lavender"
+        ]
+      }
+    },
+    {
+      "id": "natural-language-scope",
+      "category": "scoped",
+      "question": "Which group approves coalition pop-up stalls on the park paths?",
+      "expected": {
+        "status": "answered",
+        "supporting_sources": [
+          "permit-owners.txt"
+        ],
+        "facts": [
+          "Public Events Board"
+        ]
+      }
+    }
+  ]
+}

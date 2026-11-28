@@ -11,3 +11,5 @@ Implemented and verified in DM-03. FastAPI publishes its OpenAPI schema at `/ope
 Query defaults to `top_k: 5` and `mode: "reranked"`. Other modes are `dense`, `bm25`, and `hybrid`. The default file size cap is 10 MiB and `DOCUMIND_MAX_UPLOAD_BYTES` configures it. The multipart envelope permits up to 64 KiB in addition to this file cap.
 
 An unsupported question returns `insufficient_evidence` and an empty citation list. Citations contain a source display name, an excerpt, and one-based page or line locators. They omit internal paths. The readiness endpoint checks index access. Model timeouts and connection failures return `provider_unavailable` when a query requires generation.
+
+The Gemini query provider can also return clarification_required. The response includes a question asking the user to identify the governing policy and two or more verified passages showing the alternatives. Keep citations visible for this status. Missing evidence retains insufficient_evidence with no citations.

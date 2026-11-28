@@ -41,7 +41,7 @@ class QueryRequest(BaseModel):
 
 
 class QueryResponse(BaseModel):
-    status: Literal["answered", "insufficient_evidence"]
+    status: Literal["answered", "insufficient_evidence", "clarification_required"]
     answer: str
     citations: list[Citation]
     timings_ms: Timings

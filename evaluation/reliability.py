@@ -81,11 +81,12 @@ def grade_response(response: dict, case: dict, chunks: dict[str, Chunk]) -> dict
     answered = response["status"] == "answered"
     gold = case["gold"]
     cites = response["citations"]
-    abstained = not answered and not cites
+    abstained = response["status"] == "insufficient_evidence" and not cites
+    clarified = response["status"] == "clarification_required" and len({cite["chunk_id"] for cite in cites}) >= 2
     if not gold:
         return {
             "answered": answered, "answer_correct": None, "citations_correct": None,
-            "fully_supported": None, "correct_abstention": abstained,
+            "fully_supported": None, "correct_abstention": clarified if case.get("category") == "ambiguous_unresolved" else abstained,
         }
 
     verified = []

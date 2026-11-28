@@ -60,7 +60,7 @@ def main() -> None:
     if answer["status"] == "insufficient_evidence":
         st.info(answer["answer"])
         return
-    st.subheader("Answer")
+    st.subheader("Clarification needed" if answer["status"] == "clarification_required" else "Answer")
     st.text(answer["answer"])
     st.subheader("Sources")
     for citation in answer["citations"]:

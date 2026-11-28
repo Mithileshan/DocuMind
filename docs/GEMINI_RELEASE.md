@@ -28,3 +28,19 @@ GitHub Actions verified the locked install, regression suite, container build, r
 - Ask how exact excerpts limit fabricated citations. Gemini returns a source ID and quote. The API verifies a verbatim span, then uses the stored chunk metadata for the locator. This does not verify that the chosen policy matches an unspecified scope.
 - Ask how to debug a conflict. Inspect the top passages and their scope. In the three unresolved cases both conflicting policies were retrieved at ranks one and two, so increasing K alone is unlikely to help.
 - Ask what deployment evidence is portable. CI verifies the container and persisted index using a controlled transport. The live smoke separately tests the selected hosted service and handles its quota and availability variability.
+
+## Targeted policy-conflict validation
+
+Gemini and the retrieval architecture stayed the same. The query prompt identifies competing values in the retrieved passages. DocuMind verifies the excerpts and resolves precedence only from explicit scope or ordered, effective versions of the same policy and scope. An unresolved conflict returns both excerpts and asks for clarification.
+
+All eight independently authored policy cases passed the final focused live run. They include current and historical supersession, conflicting days with missing metadata, contradictory numeric limits, explicit and omitted scope, and corroboration. The focused fixture is pinned at SHA-256 395d2407eb658b3da3f2843b2adb2789ce59155dbeda21ee01d208572697697f. The code and eight fresh fixtures can be exercised using the free-tier configuration.
+
+```powershell
+.\evaluation\hosted_benchmark.ps1 -Target Gemini -PolicyConflicts
+```
+
+The final check also detects parallel numerical or coded values that the provider returned as ordinary quotes. The 53-question live regression before this deterministic addition retained 27/28 answers and citations and 22/22 unsupported abstentions. It initially clarified one of three unresolved cases. Replaying the final deterministic check over those exact 53 saved replies changed only the two remaining contradictions and gave 3/3 cited clarifications with the same primary quality counts. The focused validation passed all eight cases, and the local regression suite passed 74 tests.
+
+Policy metadata is read only from available source text. Variants that are expressed through complex paraphrases, omitted from retrieval, or based on undocumented authority can still require human review. This limitation does not prevent a portfolio demonstration with representative documents, but the system should not be treated as an authoritative policy decision engine.
+
+The final code was also rerun live on all three unresolved benchmark cases. Each response requested clarification and cited the two expected conflicting sources.

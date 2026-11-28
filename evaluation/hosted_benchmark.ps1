@@ -6,7 +6,8 @@ param(
     [switch]$Resume,
     [switch]$ReleaseRag,
     [switch]$ServeApi,
-    [switch]$Confirmation
+    [switch]$Confirmation,
+    [switch]$PolicyConflicts
 )
 
 $ErrorActionPreference = 'Stop'
@@ -41,7 +42,7 @@ try {
     [Environment]::SetEnvironmentVariable($variable, [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr), 'Process')
     $candidate = $Target.ToLowerInvariant()
     [string[]]$extra = if ($Resume) { @('--resume') } else { @() }
-    if ($ReleaseRag -or $ServeApi -or $Confirmation) {
+    if ($ReleaseRag -or $ServeApi -or $Confirmation -or $PolicyConflicts) {
         if ($provider -ne 'gemini') { throw 'This application command requires Gemini.' }
         $env:DOCUMIND_LLM_PROVIDER = 'gemini'
         $env:DOCUMIND_LLM_MODEL = 'gemini-3.1-flash-lite'
@@ -51,8 +52,10 @@ try {
         try {
             if ($ServeApi) {
                 & (Join-Path $root '.venv/Scripts/python.exe') -m uvicorn documind.api:app --host 127.0.0.1 --port 8000
+            } elseif ($PolicyConflicts) {
+                & (Join-Path $root '.venv/Scripts/python.exe') -m evaluation.policy_conflicts
             } elseif ($Confirmation) {
-                & (Join-Path $root '.venv/Scripts/python.exe') -m evaluation.reliability --mode reranked --fixture evaluation/gemini_confirmation_cases.json --work-dir .runtime/release-rag --output .runtime/release-rag/gemini-confirmation.json --progress .runtime/release-rag/gemini-confirmation.jsonl @extra
+                & (Join-Path $root '.venv/Scripts/python.exe') -m evaluation.reliability --mode reranked --fixture evaluation/gemini_confirmation_cases.json --work-dir .runtime/release-rag --output .runtime/release-rag/gemini-policy-confirmation.json --progress .runtime/release-rag/gemini-policy-confirmation.jsonl @extra
             } else {
                 & (Join-Path $root '.venv/Scripts/python.exe') -m evaluation.reliability --mode reranked --fixture evaluation/release_heldout_cases.json --work-dir .runtime/release-rag --output .runtime/release-rag/gemini-results.json
             }
