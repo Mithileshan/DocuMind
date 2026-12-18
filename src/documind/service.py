@@ -1,5 +1,5 @@
 """Shared ingestion and retrieval operations for the CLI and HTTP API."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import os
 from pathlib import Path
 from threading import Lock
@@ -89,11 +89,19 @@ class DocuMindService:
             "chunk_count": len(chunks),
         }
 
-    def query(self, question: str, top_k: int = 5, mode: RetrievalMode = "reranked") -> dict:
+    def index_revision(self, data: bytes, filename: str, revision: str) -> int:
+        document = parse_document(data, filename, self.settings.max_upload_bytes)
+        chunks = chunk_document(replace(document, id=revision))
+        with self._writer:
+            self.index.add(chunks)
+        return len(chunks)
+
+    def query(self, question: str, top_k: int = 5, mode: RetrievalMode = "reranked",
+              *, revisions: list[str] | None = None) -> dict:
         question = question.strip()
         if not question or len(question) > 2000 or not 1 <= top_k <= 20:
             raise ValueError("Provide a question of 1–2000 characters and top-k from 1 to 20.")
-        index = self.index
+        index = self.index if revisions is None else self.index.scoped(revisions)
         started = perf_counter()
         if self.settings.llm_provider == "gemini":
             hits = retrieve(index, question, top_k, mode, require_evidence=False)

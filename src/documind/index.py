@@ -3,10 +3,6 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-import chromadb
-from chromadb.config import Settings
-from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
-
 from .chunking import Chunk
 
 
@@ -15,12 +11,15 @@ INDEX_VERSION = 1
 Embedder = Callable[[list[str]], list[list[float]]]
 
 
-class LocalMiniLM(ONNXMiniLM_L6_V2):
+def LocalMiniLM(cache_dir: Path):
     """Place the Chroma model cache with this project's local state."""
 
-    def __init__(self, cache_dir: Path):
-        self.DOWNLOAD_PATH = cache_dir / self.MODEL_NAME
-        super().__init__()
+    from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
+
+    class CachedModel(ONNXMiniLM_L6_V2):
+        DOWNLOAD_PATH = cache_dir / ONNXMiniLM_L6_V2.MODEL_NAME
+
+    return CachedModel()
 
 
 @dataclass(frozen=True)
@@ -39,7 +38,21 @@ class ChunkLimitError(ValueError):
 
 
 class Index:
+    revisions: list[str] | None = None
+
+    def scoped(self, revisions: list[str]):
+        from copy import copy
+        view = copy(self)
+        view.revisions = list(revisions)
+        return view
+
+    def _filters(self):
+        return {"where": {"document_id": {"$in": self.revisions}}} if self.revisions else {}
+
     def __init__(self, directory: Path, embed: Embedder, model_id: str = MODEL):
+        import chromadb
+        from chromadb.config import Settings
+
         self.embed = embed
         self.client = chromadb.PersistentClient(
             path=str(directory), settings=Settings(anonymized_telemetry=False),
@@ -73,10 +86,13 @@ class Index:
         )
 
     def search(self, question: str, top_k: int) -> list[Hit]:
+        if self.revisions == []:
+            return []
         limit = min(top_k, self.collection.count())
         if not limit:
             return []
-        result = self.collection.query(query_embeddings=self.embed([question]), n_results=limit)
+        result = self.collection.query(query_embeddings=self.embed([question]), n_results=limit,
+                                       **self._filters())
         return [
             Hit(Chunk(id=chunk_id, text=text, **meta), 1 - distance, rank)
             for rank, (chunk_id, text, meta, distance) in enumerate(zip(
@@ -87,7 +103,9 @@ class Index:
         ]
 
     def all_chunks(self) -> list[Chunk]:
-        result = self.collection.get(include=["documents", "metadatas"])
+        if self.revisions == []:
+            return []
+        result = self.collection.get(include=["documents", "metadatas"], **self._filters())
         return [
             Chunk(id=chunk_id, text=text, **meta)
             for chunk_id, text, meta in zip(

@@ -5,9 +5,6 @@ from io import BytesIO
 from pathlib import PurePath
 import unicodedata
 
-from pypdf import PdfReader
-from pypdf.errors import PyPdfError
-
 
 class DocumentError(ValueError):
     """A document cannot be ingested."""
@@ -51,6 +48,11 @@ def parse_document(data: bytes, filename: str, max_bytes: int) -> Document:
     ext = PurePath(filename).suffix.lower()
     if ext not in MEDIA_TYPES:
         raise DocumentFormatError("Supported document formats are PDF, TXT, and Markdown.")
+    errors = (UnicodeError, ValueError)
+    if ext == ".pdf":
+        from pypdf import PdfReader
+        from pypdf.errors import PyPdfError
+        errors += (PyPdfError,)
     try:
         if ext == ".pdf":
             reader = PdfReader(BytesIO(data))
@@ -64,7 +66,7 @@ def parse_document(data: bytes, filename: str, max_bytes: int) -> Document:
                 for number, line in enumerate(data.decode("utf-8-sig").splitlines(), 1)
             )
         nonempty = tuple(segment for segment in segments if segment.text)
-    except (PyPdfError, UnicodeError, ValueError) as exc:
+    except errors as exc:
         raise DocumentError(f"Could not extract text from {filename}.") from exc
     if not nonempty:
         raise DocumentError("The document contains no extractable text.")

@@ -130,3 +130,15 @@ See the [deployment guide](docs/DEPLOYMENT.md) for a pinned local model, depende
 DocuMind answered a question about a synthetic vacation policy and cited the exact line in the source document.
 
 ![DocuMind Streamlit answering a vacation policy question and citing the source line](docs/images/documind-cited-answer.png)
+
+## Workspace mode
+
+Set DOCUMIND_ADMIN_TOKEN to a random secret of at least 32 characters before starting the API. Keep it server-side. This enables the following routes and disables the legacy /documents and /query endpoints. Without the variable, the single-user demo remains available. Use TLS beyond localhost.
+
+1. POST /workspaces?name=Finance with an administrator Bearer token. Save the returned workspace ID and one-time token securely.
+2. Enter those credentials in the Streamlit sidebar, or use the workspace Bearer token for all remaining calls.
+3. POST raw document bytes to /workspaces/{id}/documents?filename=guide.txt&department=Finance&document_type=policy. Add document_id to publish a replacement. Duplicate active content returns HTTP 409.
+4. GET /workspaces/{id}/documents returns revision history. DELETE /workspaces/{id}/documents/{document_id} removes the active version from future searches.
+5. POST /workspaces/{id}/query with {"question":"What is the policy?","department":"Finance","version":2}. Filters are optional and only match active revisions.
+
+SQLite tracks active revision IDs and hashes. Dense and lexical retrieval use the same allowlist in a separate workspace-mode Chroma index. Deletion is logical. Historical vectors remain on disk. Writes serialize during indexing. Workspace tokens grant full read and write access within one workspace. The original single-user index is separate and is not migrated automatically.

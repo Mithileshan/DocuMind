@@ -2,13 +2,14 @@
 from collections.abc import AsyncIterator
 from typing import Annotated, Literal
 
-from chromadb.errors import ChromaError
+import os
+import sqlite3
+from dataclasses import replace
 from fastapi import FastAPI, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, StringConstraints
-from python_multipart.exceptions import MultipartParseError
 from starlette.datastructures import UploadFile
 from starlette.formparsers import MultiPartException, MultiPartParser
 
@@ -98,16 +99,35 @@ def create_app(service: DocuMindService | None = None) -> FastAPI:
     async def provider_unavailable(_request: Request, _exc: ProviderError) -> JSONResponse:
         return error(503, "provider_unavailable", "The model provider is unavailable or timed out.")
 
-    @app.exception_handler(ChromaError)
+    @app.exception_handler(sqlite3.OperationalError)
     @app.exception_handler(IndexConfigurationError)
     @app.exception_handler(OSError)
     async def index_unavailable(_request: Request, _exc: Exception) -> JSONResponse:
         return error(503, "index_unavailable", "The document index is unavailable.")
 
+    try:
+        from chromadb.errors import ChromaError
+    except ModuleNotFoundError as exc:
+        if exc.name != "chromadb":
+            raise
+        app.add_exception_handler(ModuleNotFoundError, index_unavailable)
+    else:
+        app.add_exception_handler(ChromaError, index_unavailable)
+
     @app.get("/health", responses={503: {"model": ErrorResponse}})
     def health() -> dict[str, str]:
         service.health()
         return {"status": "ok"}
+
+    admin = os.getenv("DOCUMIND_ADMIN_TOKEN")
+    if admin is not None:
+        from .workspaces import routes
+        if len(admin.strip()) < 32:
+            raise ValueError("DOCUMIND_ADMIN_TOKEN requires at least 32 characters")
+        root = service.settings.data_dir / "workspaces"
+        service = DocuMindService(replace(service.settings, data_dir=root))
+        app.include_router(routes(root, admin, service))
+        return app
 
     @app.post("/documents", response_model=DocumentResponse, responses=UPLOAD_ERRORS,
               openapi_extra=UPLOAD_SCHEMA)
@@ -118,6 +138,7 @@ def create_app(service: DocuMindService | None = None) -> FastAPI:
         maximum = service.settings.max_upload_bytes
         # Permit form headers and boundaries in addition to the actual file bytes.
         envelope_limit = maximum + 65_536
+        from python_multipart.exceptions import MultipartParseError
         parser = MultiPartParser(request.headers, bounded_upload(request, envelope_limit),
                                  max_files=1, max_fields=0)
         parser.spool_max_size = envelope_limit
