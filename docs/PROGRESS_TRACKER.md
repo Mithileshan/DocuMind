@@ -16,4 +16,4 @@ Workspace checkpoint: 48 tests passed with the local Python 3.10 installation. E
 
 ### Workspace benchmark follow-up
 
-Independent review found no blocking issue in the shared evaluation rubric. All 77 tests passed. HTTP workspace isolation passed. Ingestion returned 503 during model access, so the benchmark comparison remains blocked. See the README for environment limitations.
+Independent review found no blocking issue in the shared evaluation rubric. A clean Python 3.10 environment passed all 77 tests and pip check. The local cached MiniLM model enabled Chroma ingestion, HTTP revision lifecycle checks, and a Chromium upload and query with a citation. Qwen3 4B returned six relevant answers out of eight and four correct unsupported abstentions in each baseline and authenticated retrieval mode. See the [workspace results](../README.md#workspace-verification-on-windows) for the two missed questions.

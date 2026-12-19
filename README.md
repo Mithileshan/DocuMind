@@ -145,8 +145,8 @@ SQLite tracks active revision IDs and hashes. Dense and lexical retrieval use th
 
 ## Workspace verification on Windows
 
-All 77 tests passed with Python 3.10 and the source directory on PYTHONPATH. A local HTTP check verified health, two workspace creations and a 403 for cross-workspace access. Ingestion returned 503 when the embedding model could not be fetched. The authenticated benchmark remains unverified.
+The isolated Python 3.10 install passed `pip check` and all 77 tests. HTTP checks covered workspace isolation (403), duplicate uploads (409), replacement, exclusion of old revisions and deletion. Chromium verified an authenticated upload and a cited answer.
 
-Run `python -m evaluation.workspace_benchmark` from the repository root with the model cache and inference service configured. It writes separate baseline and workspace JSON reports under the data directory. Compare the reports manually.
+![Authenticated query with masked credentials and source excerpt](docs/images/workspace.png)
 
-For a clean install, use a fresh virtual environment and `python -m pip install -c requirements.lock -e ".[app,test]"`, then `python -m pip check`. The test environment inherited unrelated TensorFlow and Jupyter packages through a local .pth file. Offline package availability prevented a clean install.
+Run `python -m evaluation.workspace_benchmark` with the MiniLM cache and local inference service configured. Compare the baseline and workspace reports under the data directory. On the 12 held-out queries with Qwen3 4B Q4_K_M, both paths and both retrieval modes had recall@3 of 1.0, six relevant answers out of eight and four correct abstentions out of four. All six answers were faithful. The model abstained on `service-form` and `guest-access` despite retrieved evidence. This small comparison is separate from the release regression.
