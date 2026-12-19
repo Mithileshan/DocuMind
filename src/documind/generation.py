@@ -30,7 +30,8 @@ class ProviderError(RuntimeError):
 
 class LocalChat:
     def __init__(self, url: str, model: str, timeout: float = 60):
-        self.url = url.rstrip("/") + "/chat/completions"
+        self.native = url.rstrip("/").endswith("/api")
+        self.url = url.rstrip("/") + ("/chat" if self.native else "/chat/completions")
         self.model = model
         self.timeout = timeout
 
@@ -42,12 +43,18 @@ class LocalChat:
             "max_tokens": 200,
             "response_format": {"type": "json_object"},
         }
+        if self.native:
+            # Keep the generation budget for the cited JSON response on reasoning models.
+            payload = {"model": self.model, "messages": messages, "stream": False,
+                       "think": False, "format": "json",
+                       "options": {"temperature": 0, "num_predict": 200}}
         request = Request(self.url, data=json.dumps(payload).encode(), headers={
             "Content-Type": "application/json",
         })
         try:
             with urlopen(request, timeout=self.timeout) as response:
-                content = json.load(response)["choices"][0]["message"]["content"]
+                data = json.load(response)
+                content = (data if self.native else data["choices"][0])["message"]["content"]
             if not isinstance(content, str):
                 raise TypeError("Model returned non-text content.")
             return content

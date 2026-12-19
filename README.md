@@ -150,3 +150,9 @@ The isolated Python 3.10 install passed `pip check` and all 77 tests. HTTP check
 ![Authenticated query with masked credentials and source excerpt](docs/images/workspace.png)
 
 Run `python -m evaluation.workspace_benchmark` with the MiniLM cache and local inference service configured. Compare the baseline and workspace reports under the data directory. On the 12 held-out queries with Qwen3 4B Q4_K_M, both paths and both retrieval modes had recall@3 of 1.0, six relevant answers out of eight and four correct abstentions out of four. All six answers were faithful. The model abstained on `service-form` and `guest-access` despite retrieved evidence. This small comparison is separate from the release regression.
+
+## Local verification scope
+
+For native Ollama set DOCUMIND_LLM_URL to http://127.0.0.1:11434/api and DOCUMIND_LLM_MODEL to an installed model that supports think=false. This reserves the output budget for JSON. The /v1 path retains OpenAI-compatible requests. Run python -m evaluation.workspace_benchmark on the twelve local cases. With DOCUMIND_ADMIN_TOKEN configured, /documents and /query are absent, as verified by test_secure_mode. Keep the unscoped demo on loopback.
+
+The historical Gemini release scored 27/28 cited answers on answerable synthetic cases and 22/22 unsupported abstentions. This is a separate provider and dataset from the current local benchmark. See docs/GEMINI_RELEASE.md for conflict handling and revision history.
