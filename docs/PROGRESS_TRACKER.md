@@ -13,3 +13,7 @@
 
 See the [release report](GEMINI_RELEASE.md), [evaluation](../evaluation/RELIABILITY.md), and [deployment guide](DEPLOYMENT.md).
 Workspace checkpoint: 48 tests passed with the local Python 3.10 installation. Excluded test_ingestion.py, test_api.py and index_persists. Workspace HTTP tests use a substitute index. Independent review flagged soft deletion and serialized writes. Live Chroma, UI and Docker validation remain pending.
+
+### Workspace benchmark follow-up
+
+Independent review found no blocking issue in the shared evaluation rubric. All 77 tests passed. HTTP workspace isolation passed. Ingestion returned 503 during model access, so the benchmark comparison remains blocked. See the README for environment limitations.

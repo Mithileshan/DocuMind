@@ -85,8 +85,13 @@ def summarize(records: list[dict]) -> dict:
 def evaluate(fixtures: dict, settings: Settings, work_dir: Path, k: int) -> dict:
     embed = LocalMiniLM(settings.model_cache)
     index, indexed_chunks = build_index(fixtures, embed, work_dir, size=100, overlap=20)
-    chunks = {chunk.id: chunk for chunk in indexed_chunks}
     service = DocuMindService(settings, index=index)
+    return evaluate_index(fixtures, settings, k, index, indexed_chunks, service.query)
+
+
+def evaluate_index(fixtures, settings, k, index, indexed_chunks, query):
+    """Apply the original rubric unchanged to either a legacy or a scoped index."""
+    chunks = {chunk.id: chunk for chunk in indexed_chunks}
     records = {mode: [] for mode in MODES}
     for offset, case in enumerate(fixtures["queries"]):
         gold = {
@@ -97,7 +102,7 @@ def evaluate(fixtures: dict, settings: Settings, work_dir: Path, k: int) -> dict
             raise ValueError(f"Could not locate expected evidence for {case['id']}.")
         modes = MODES if offset % 2 == 0 else reversed(MODES)
         for mode in modes:
-            answer = service.query(case["question"], k, mode)
+            answer = query(case["question"], k, mode)
             ranking = retrieve(index, case["question"], k, mode, require_evidence=False) if gold else []
             records[mode].append({
                 "case": case["id"],

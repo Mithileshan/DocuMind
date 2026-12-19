@@ -142,3 +142,11 @@ Set DOCUMIND_ADMIN_TOKEN to a random secret of at least 32 characters before sta
 5. POST /workspaces/{id}/query with {"question":"What is the policy?","department":"Finance","version":2}. Filters are optional and only match active revisions.
 
 SQLite tracks active revision IDs and hashes. Dense and lexical retrieval use the same allowlist in a separate workspace-mode Chroma index. Deletion is logical. Historical vectors remain on disk. Writes serialize during indexing. Workspace tokens grant full read and write access within one workspace. The original single-user index is separate and is not migrated automatically.
+
+## Workspace verification on Windows
+
+All 77 tests passed with Python 3.10 and the source directory on PYTHONPATH. A local HTTP check verified health, two workspace creations and a 403 for cross-workspace access. Ingestion returned 503 when the embedding model could not be fetched. The authenticated benchmark remains unverified.
+
+Run `python -m evaluation.workspace_benchmark` from the repository root with the model cache and inference service configured. It writes separate baseline and workspace JSON reports under the data directory. Compare the reports manually.
+
+For a clean install, use a fresh virtual environment and `python -m pip install -c requirements.lock -e ".[app,test]"`, then `python -m pip check`. The test environment inherited unrelated TensorFlow and Jupyter packages through a local .pth file. Offline package availability prevented a clean install.
