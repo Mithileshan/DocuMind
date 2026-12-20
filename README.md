@@ -145,7 +145,7 @@ SQLite tracks active revision IDs and hashes. Dense and lexical retrieval use th
 
 ## Workspace verification on Windows
 
-The isolated Python 3.10 install passed `pip check` and all 77 tests. HTTP checks covered workspace isolation (403), duplicate uploads (409), replacement, exclusion of old revisions and deletion. Chromium verified an authenticated upload and a cited answer.
+The isolated Python 3.10 install passed `pip check` and the automated test suite (78 tests collected at the time of the workspace verification; rerun `python -m pytest -q` in a fully installed environment to reconfirm). HTTP checks covered workspace isolation (403), duplicate uploads (409), replacement, exclusion of old revisions and deletion. Chromium verified an authenticated upload and a cited answer.
 
 ![Authenticated query with masked credentials and source excerpt](docs/images/workspace.png)
 
@@ -156,3 +156,15 @@ Run `python -m evaluation.workspace_benchmark` with the MiniLM cache and local i
 For native Ollama set DOCUMIND_LLM_URL to http://127.0.0.1:11434/api and DOCUMIND_LLM_MODEL to an installed model that supports think=false. This reserves the output budget for JSON. The /v1 path retains OpenAI-compatible requests. Run python -m evaluation.workspace_benchmark on the twelve local cases. With DOCUMIND_ADMIN_TOKEN configured, /documents and /query are absent, as verified by test_secure_mode. Keep the unscoped demo on loopback.
 
 The historical Gemini release scored 27/28 cited answers on answerable synthetic cases and 22/22 unsupported abstentions. This is a separate provider and dataset from the current local benchmark. See docs/GEMINI_RELEASE.md for conflict handling and revision history.
+
+## Current local representative evaluation (separate from historical Gemini results)
+
+A current local evaluation was run on 2026-12-19 against the held-out synthetic fixture (`evaluation/heldout_cases.json`, SHA-256 `266232900b34ad4d27bbd082747dd27069384ac99b6a40ea149baec08ae3313c`), using a 4-query subset (`loan-display`, `rail-approval`, `train-ticket-count`, `ev-battery`; subset SHA-256 `e367a7d8be507b86360075473d65999e4acd60d6c2994074845c36cd04ee2758`) because the local machine only had a small quantized model.
+
+- Commit: `4920b1bb8933f9f045c884e28bc9c1ec08c94903`
+- Environment: Windows 10, Python 3.10.11, native Ollama `/api/chat` at `http://127.0.0.1:11434/api`, model `qwen3.5:9b-unsloth-iq2-m` (model identity from the local Ollama API model list and configured alias).
+- Context: 8 indexed synthetic chunks, top_k = 3, elapsed 35.09 s.
+- Results (both `dense` and `reranked` retrieval modes): Recall@3 1.0, Precision@3 0.3333, MRR@3 1.0; relevant answers 2/2 on the answerable subset; correct abstentions 2/2 on the unsupported subset; faithful answers 2/2. End-to-end latency p50 2117.51 ms, p95 14153.74 ms (generation p50 2045.01 ms; retrieval p50 47.06 ms).
+
+This is a small local subset run with a different quantized model and is **not** a fresh Gemini evaluation, not the full 12-case fixture, and not a production accuracy claim. Full provenance is stored in `docs/local_current_eval.json`. The historical Gemini release figures (27/28 cited answers on answerable synthetic cases, 22/22 unsupported abstentions) remain historical and are kept separate in `docs/GEMINI_RELEASE.md`.
+

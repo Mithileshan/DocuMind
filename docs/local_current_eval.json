@@ -1,0 +1,257 @@
+{
+  "kind": "representative-local-current-evaluation",
+  "timestamp_utc": "2026-12-19T23:45:40.841180+00:00",
+  "commit": "4920b1bb8933f9f045c884e28bc9c1ec08c94903",
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.10.11",
+    "provider": "ollama native /api/chat",
+    "model": "qwen3.5:9b-unsloth-iq2-m",
+    "llm_url": "http://127.0.0.1:11434/api",
+    "model_identity_source": "Ollama local API model list and configured alias"
+  },
+  "dataset": {
+    "name": "evaluation/heldout_cases.json",
+    "sha256": "266232900b34ad4d27bbd082747dd27069384ac99b6a40ea149baec08ae3313c",
+    "total_queries": 12,
+    "subset_queries": [
+      "loan-display",
+      "rail-approval",
+      "train-ticket-count",
+      "ev-battery"
+    ],
+    "subset_sha256": "e367a7d8be507b86360075473d65999e4acd60d6c2994074845c36cd04ee2758",
+    "note": "4 of 12 held-out queries"
+  },
+  "top_k": 3,
+  "elapsed_seconds": 35.09,
+  "result": {
+    "top_k": 3,
+    "model_alias": "qwen3.5:9b-unsloth-iq2-m",
+    "indexed_chunks": 8,
+    "methods": {
+      "dense": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.3333333333333333,
+        "mrr_at_k": 1.0,
+        "faithful_answers": 2,
+        "answered_queries": 2,
+        "relevant_answers": 2,
+        "answerable_queries": 2,
+        "correct_abstentions": 2,
+        "unanswerable_queries": 2,
+        "latency_ms": {
+          "retrieval": {
+            "p50": 47.06,
+            "p95": 97.63
+          },
+          "generation": {
+            "p50": 2045.01,
+            "p95": 14106.97
+          },
+          "end_to_end": {
+            "p50": 2117.51,
+            "p95": 14153.74
+          }
+        },
+        "cases": [
+          {
+            "case": "rail-approval",
+            "answer": "Domestic rail travel only requires manager approval when a single ticket costs more than 120 dollars.",
+            "citations": [
+              {
+                "chunk_id": "6d5794dae3f47bab4131e28a9d058de7d1224d585fd1ce3bf20ccb6e0c4881fe",
+                "filename": "rail-travel.txt",
+                "excerpt": "Domestic rail travel only requires manager approval when a single ticket costs more than 120 dollars.",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "timings_ms": {
+              "retrieval": 46.77,
+              "generation": 14106.97,
+              "end_to_end": 14153.74
+            },
+            "answered": true,
+            "faithful": true,
+            "relevant": true,
+            "correct_abstention": null,
+            "retrieval": {
+              "recall": 1.0,
+              "precision": 0.3333333333333333,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case": "loan-display",
+            "answer": "Employees may keep a loaner display for up to 14 calendar days.",
+            "citations": [
+              {
+                "chunk_id": "beea59a8e90c9bb2ad0fbb0c767e7b0cc2e5d102aa81f75c2d959860ee668d0b",
+                "filename": "loaner-equipment.txt",
+                "excerpt": "Employees may keep a loaner display for up to 14 calendar days.",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "timings_ms": {
+              "retrieval": 47.36,
+              "generation": 4090.0,
+              "end_to_end": 4137.37
+            },
+            "answered": true,
+            "faithful": true,
+            "relevant": true,
+            "correct_abstention": null,
+            "retrieval": {
+              "recall": 1.0,
+              "precision": 0.3333333333333333,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case": "train-ticket-count",
+            "answer": "I could not find enough evidence in the indexed documents.",
+            "citations": [],
+            "timings_ms": {
+              "retrieval": 97.63,
+              "generation": 0.01,
+              "end_to_end": 97.64
+            },
+            "answered": false,
+            "faithful": null,
+            "relevant": null,
+            "correct_abstention": true,
+            "retrieval": null
+          },
+          {
+            "case": "ev-battery",
+            "answer": "I could not find enough evidence in the indexed documents.",
+            "citations": [],
+            "timings_ms": {
+              "retrieval": 34.03,
+              "generation": 0.01,
+              "end_to_end": 34.04
+            },
+            "answered": false,
+            "faithful": null,
+            "relevant": null,
+            "correct_abstention": true,
+            "retrieval": null
+          }
+        ]
+      },
+      "reranked": {
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.3333333333333333,
+        "mrr_at_k": 1.0,
+        "faithful_answers": 2,
+        "answered_queries": 2,
+        "relevant_answers": 2,
+        "answerable_queries": 2,
+        "correct_abstentions": 2,
+        "unanswerable_queries": 2,
+        "latency_ms": {
+          "retrieval": {
+            "p50": 41.27,
+            "p95": 52.11
+          },
+          "generation": {
+            "p50": 2287.28,
+            "p95": 4592.94
+          },
+          "end_to_end": {
+            "p50": 2333.67,
+            "p95": 4634.8
+          }
+        },
+        "cases": [
+          {
+            "case": "rail-approval",
+            "answer": "Domestic rail travel only requires manager approval when a single ticket costs more than 120 dollars.",
+            "citations": [
+              {
+                "chunk_id": "6d5794dae3f47bab4131e28a9d058de7d1224d585fd1ce3bf20ccb6e0c4881fe",
+                "filename": "rail-travel.txt",
+                "excerpt": "Domestic rail travel only requires manager approval when a single ticket costs more than 120 dollars.",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "timings_ms": {
+              "retrieval": 40.69,
+              "generation": 4574.55,
+              "end_to_end": 4615.24
+            },
+            "answered": true,
+            "faithful": true,
+            "relevant": true,
+            "correct_abstention": null,
+            "retrieval": {
+              "recall": 1.0,
+              "precision": 0.3333333333333333,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case": "loan-display",
+            "answer": "Employees may keep a loaner display for up to 14 calendar days.",
+            "citations": [
+              {
+                "chunk_id": "beea59a8e90c9bb2ad0fbb0c767e7b0cc2e5d102aa81f75c2d959860ee668d0b",
+                "filename": "loaner-equipment.txt",
+                "excerpt": "Employees may keep a loaner display for up to 14 calendar days.",
+                "line_start": 1,
+                "line_end": 1
+              }
+            ],
+            "timings_ms": {
+              "retrieval": 41.86,
+              "generation": 4592.94,
+              "end_to_end": 4634.8
+            },
+            "answered": true,
+            "faithful": true,
+            "relevant": true,
+            "correct_abstention": null,
+            "retrieval": {
+              "recall": 1.0,
+              "precision": 0.3333333333333333,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case": "train-ticket-count",
+            "answer": "I could not find enough evidence in the indexed documents.",
+            "citations": [],
+            "timings_ms": {
+              "retrieval": 52.11,
+              "generation": 0.01,
+              "end_to_end": 52.11
+            },
+            "answered": false,
+            "faithful": null,
+            "relevant": null,
+            "correct_abstention": true,
+            "retrieval": null
+          },
+          {
+            "case": "ev-battery",
+            "answer": "I could not find enough evidence in the indexed documents.",
+            "citations": [],
+            "timings_ms": {
+              "retrieval": 36.85,
+              "generation": 0.01,
+              "end_to_end": 36.85
+            },
+            "answered": false,
+            "faithful": null,
+            "relevant": null,
+            "correct_abstention": true,
+            "retrieval": null
+          }
+        ]
+      }
+    }
+  }
+}
