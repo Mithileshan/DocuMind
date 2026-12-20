@@ -120,6 +120,12 @@ def create_app(service: DocuMindService | None = None) -> FastAPI:
         return {"status": "ok"}
 
     admin = os.getenv("DOCUMIND_ADMIN_TOKEN")
+    host = os.getenv("DOCUMIND_HOST", "127.0.0.1").strip().lower()
+    if admin is None and host not in ("127.0.0.1", "localhost", "::1"):
+        raise RuntimeError(
+            "DOCUMIND_ADMIN_TOKEN is required when DOCUMIND_HOST is not loopback; "
+            "legacy unscoped routes must not be exposed on a non-loopback bind."
+        )
     if admin is not None:
         from .workspaces import routes
         if len(admin.strip()) < 32:
